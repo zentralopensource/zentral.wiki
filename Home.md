@@ -1,63 +1,67 @@
-![](https://github.com/apfelwerk/Zentral/wiki/images/Zentral_base_RGB.png)
+![](https://github.com/zentralopensource/zentral/wiki/images/Zentral_base_RGB.png)
 
 # Zentral
 
 ## What is Zentral?
 
-Zentral combines [osquery](https://osquery.io/)'s powerful endpoint inventory features with a flexible notification and action framework. This enables one to identify and react to changes on OS X and Linux clients. Zentral consolidates the osquery information with inventory data from client management suites, e.g. JAMF Casper Suite. All details and events are stored in a full text search engine.
+[Zentral](https://github.com/zentralopensource/zentral) is a new open-source project initiated by Apfelwerk in Summer/Fall 2015. [Zentral](https://github.com/zentralopensource/zentral) combines [osquery](https://osquery.io/)'s powerful endpoint inventory features with a flexible notification and action framework. This enables one to identify and react to changes on OS X and Linux clients. Zentral consolidates the osquery information with inventory data from client management suites, e.g. JAMF Casper Suite. All details and events stored in a full text search engine.
+
+## Features
+Zentral's main features are:
+
+- Gateway to connect a full stack of open source software
+- Provide multiple configurations for [osquery](https://osquery.io/) via a pull model over HTTPS
+- Combine [osquery](https://osquery.io/) results with flexible notifications and configurable actions
+- Metrics stored into in a full text search engine for time based processing
+- Connects with existent inventory, for OS X clients managed with Munki (SAL) or JAMF CasperSuite 
+
+## Components
+Zentral follows a modular approach and consists of multiple components. At it's core it is the intelligence to provide filtering and is a processing framework to interface with other tools. A best breed of open source tools deployed with Zentral Core to a operational state (provided as Docker container and deployable via Ansible) when you start with Zentral.
+
+- A Core Framework to connect with other resources 
+- [Redis](<http://redis.io>) in-memory cache, used for event queues.
+- [PostgreSQL](<http://www.postgresql.org/docs/>) persistent database for inventory and metadata.
+- [ElasticSearch](<https://www.elastic.co/products/elasticsearch>), full-text search database for all event data
+- [Kibana4](<https://www.elastic.co/products/kibana>), real-time analytics and visualization platform for events 
+- [Prometheus](<http://prometheus.io>), monitoring system with a time series database 
+
+## Architecture
+
+This diagram illustrates the main architecture of Zentral and some of its ecosystem components:
+
+![](https://github.com/zentralopensource/zentral/wiki/images/overview.png)
+
+Zentral is build in a modular fashion, functional elements can expand, scale, load balanced or replaced by similar tools where needed.
+
+## When does Zentral fit?
+
+If you're a small to medium sized IT team, responsible for a fleet of mac clients and/or linux clients/servers. If you'd eager to combine the power of osquery, existing inventory, make use of time based event metrics over your fleet of clients into a new breed of flexible alerting and monitoring.
+
+If you like to have a starting point, integrate osquery with your solutions already in place, extend and build up on the modular structure of Zentral. 
 
 
-## What does it do?
+## When does Zentral may not fit?
 
-Zentral introduces the concept of probes, which combine osquery results (??) with configurable notifications and actions. The installation of osquery and enrollment in Zentral can be automated using all major OS X management solutions. The individual tests are distributed by the Zentral server. Every client regularly executes the tests according to a configurable schedule. Any state change is reported back to Zentral as an event. Inventory updates are treated as events as well. All events are logged, filtered, and stored in a database.
-
-Zentral is able to inform a broad set of stakeholders within an organisation using text messages (SMS), emails, push notifications, or Slack messages.
-
-Zentral can trigger automated actions like the creation of an incident ticket or infrastructure event in an incident management system, or interactions with third party APIs. For any given probe there are no restrictions on the amount of notifications and interactions. This allows one to inform a computer emergency response team (CERT) whilst initiating a fully automated response to the same incident.
-
-The modular design of Zentral allows the easy addition of actions (e.g. notifications, automated responses), filters, and storage backends. [Elasticsearch](https://www.elastic.co/products/elasticsearch) as the default backend provides a powerful foundation to store and process all inventory data and osquery events. Zentral currently provides preconfigured hooks into the [Kibana](https://www.elastic.co/products/kibana) and [Prometheus](http://prometheus.io/) visualization tools.
-
-
-## How is this useful?
-
-Zentral can be seen as a reliable tool to integrate the fast growing but changing osquery tool into an existing client management environment.
-
-Zentral complements existing client management solutions by introducing the unique ability to query client state and inventory information independently to provide near real-time actions to react on events. The notifications and actions per probe are highly configurable with the aim to implement any kind response to state changes. 
-
-
-## Why is Zentral built this way?
-
-Our goal is to enable everyone to leverage osquery regardless of the existing client management environment. We do not want to reinvent the wheel – Zentral aims to interface with existing tools instead of building another large monolithic tool. 
-
-Zentral facilitates the best of breed open source tools for its query-filter-act workflow. The system architecture is very modular to enhance, add, and replace individual components like using a simple Unix pipe.
-
-Zentral is open source software.
+If you're a large enterprise, have a dedicated budget and resources for big data analytics you may have other solutions in place already.
 
 
 ## Status
 
-Zentral is currently under development and still far from being stable or ready to be used in production. Inventory can be taken from a JSS, using Munki as an inventory source is under development. Current notifications are Slack and JSS API calls. Visualization is Kibana and Prometheus.
+We release Zentral on the 01. November 2015. The Project is unter construction and was restructured before public release. We may have introduced bugs we currently test all areas and provide fixes and solutions as quickly as possible.
 
-We are considering many other notifications and sources for inventory. We are happy about any feedback and ideas or contributions in these areas. We would be exceptionally happy to hear from anyone into visualization.
+Zentral is not ready for production but ready for contribution.
 
-Please tell us your ideas, how a use case for you might look like and what you would like to see as an addition.
-
-
-## Example use cases:
-
-**Example 1:** When a rogue USB device is detected, access to VPN or other corporate devices is revoked.
-
-**Example 2:** When FileVault is disabled by the user, a specified folder containing sensitive files is deleted and the admin notified
-
-**Example 3:** Third-party installed software that doesn't get used after 30 days can be automatically slated for removal in munki.
+We decided to release Zentral as Docker image first, we will provide other solutions for deployment over time.
 
 
+## Documentation
 
-## Example Demo Video:
+First we start with a [Zentral on Docker Tutorial](<https://github.com/zentralopensource/docs/blob/master/zentral-docker-tutorial.md>)
 
-Early alpha version connecting to JAMF Casper Suite Inventory and JSS API.
+We have a Zentral Configuration Documentation currently in process- find a early version [here](<https://github.com/zentralopensource/docs/blob/master/zentral-configuration-doku.md>) .
 
-Enforce JAMF MDM trigger with Zentral and osquery:
+ 
 
-<https://youtu.be/hdDoWK0A9TQ>
+
+
 
