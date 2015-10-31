@@ -25,13 +25,17 @@ Zentral's main features are:
 - Connects with existent inventory, for OS X clients managed with Munki (SAL) or JAMF CasperSuite 
 
 ## Components
-Zentral follows a modular approach and consists of multiple components. At it's core it is the intelligence to provide filtering and is a processing framework to interface with other tools. A best breed of open source tools is deployed with Zentral Core to a operational state when you start Zentral (First deploy option is Docker, other options will follow).
+Zentral follows a modular approach and consists of multiple components. At it's core it is the intelligence to provide filtering and is a processing framework to interface with other tools. 
+A best breed of open source tools is deployed along with Zentral.Core into a operational state when you deploy and run Zentral.
 
 - [Redis](<http://redis.io>) in-memory cache, used for event queues.
 - [PostgreSQL](<http://www.postgresql.org/docs/>) persistent database for inventory and metadata.
 - [ElasticSearch](<https://www.elastic.co/products/elasticsearch>), full-text search database for all event data
 - [Kibana4](<https://www.elastic.co/products/kibana>), real-time analytics and visualization platform for events 
 - [Prometheus](<http://prometheus.io>), monitoring system with a time series database 
+
+*Note*:
+First deploy option is Docker, other options will follow.
 
 ## Architecture
 Zentral is a new kind of tool. It is build in python and runs on a Django Web framework.
