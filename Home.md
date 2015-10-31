@@ -67,20 +67,21 @@ Other Documentation i.e. Zentral Configuration Documentation is currently a *wor
 
 We soon move all our documentation to: <http://zentral.readthedocs.org/en/latest/>
 
+## Deployment
+Initially we provide source code and a Docker image to deploy Zentral <https://hub.docker.com/r/zentral/zentral/>. 
+We will work on release other deployment options, internally we use Ansible to deploy Zentral to our server.
  
 ## Status
 
 Zentral is currently under development and still far from being stable or fully ready to be used in production. 
 Inventory can be taken from a JSS, we also support Sal as an inventory source for clients using Munki for management.
 Current notifications are Slack, email and JSS API calls. We are considering many other notifications and sources for inventory. 
-Visualization is Kibana4 and Prometheus, the provided Zentral Docker image will run both tools along with Zentral.
+Visualization is Kibana4 and Prometheus, the provided Zentral [Docker image](<https://hub.docker.com/r/zentral/zentral/>) will run both tools along with Zentral.
 
 Zentral is not ready for production but ready for contribution.
 
-We have released Zentral as Docker image first, over time we will provide other solutions for deployment.
-
 *Note:* 
-We will next present Zentral at the [macad.uk conference](http://www.macad.uk/speakers/) in Feb 2015 in London.
+We will next present Zentral at the [macad.uk conference](http://www.macad.uk/speakers/) in Feb 2016 in London.
 
 
 
