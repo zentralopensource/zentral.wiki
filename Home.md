@@ -57,7 +57,11 @@ like `Manana` by Oxford-IT, `Sal` by Graham Gilbert, `MunkiWebAdmin2` by Greg Ne
 
 We have released Zentral as Docker image first, best follow the [Zentral on Docker Tutorial](<https://github.com/zentralopensource/docs/blob/master/zentral-docker-tutorial.md>) to get started.
 
-Other Documentation i.e. Zentral Configuration Documentation is currently a work in process - you can find Zentral Configuration Documentation [here](<https://github.com/zentralopensource/docs/blob/master/zentral-configuration-doku.md>).
+Other Documentation i.e. Zentral Configuration Documentation is currently a *work in progress*. 
+
+- Find Zentral Configuration Documentation [here](<https://github.com/zentralopensource/docs/blob/master/zentral-configuration-doku.md>).
+- Find Zentral Client Setup Documentation [here]
+(<https://github.com/zentralopensource/docs/blob/master/zentral-configuration-doku.md>)
 
 We soon move all our documentation to: <http://zentral.readthedocs.org/en/latest/>
 
