@@ -6,15 +6,13 @@
 
 [Zentral](https://github.com/zentralopensource/zentral) is a new open-source project initiated by Apfelwerk in Summer/Fall 2015. [Zentral](https://github.com/zentralopensource/zentral) combines [osquery](https://osquery.io/)'s powerful endpoint inventory features with a flexible notification and action framework. This enables one to identify and react to changes on OS X and Linux clients. Zentral consolidates the osquery information with inventory data from client management suites, e.g. JAMF Casper Suite and Sal. All details and events stored in a full text search engine.
 
-We provide a central TLS server for osquery configurations and we add on the concept of probes with zentral/osquery - multiple osquery configurations can be combined with multiple actions and notifications.
-
-The project is under development, new features, an improved documentation, tutorials will follow over time. 
+The project is under development, new features as well as improved documentation, more tutorials will released over time. 
 
 ## Features
 
 Zentral is a new kind of tool. It will initially help #macadmins as an answer for the question: 
 
-*How can I run a TLS server for osquery?* 
+> How can I run a TLS server for osquery? 
 
 We provide a central TLS server for osquery configurations and we add on the concept of probes with zentral/osquery - multiple osquery configurations can be combined with multiple actions and notifications. We already integrate with JAMF JSS, Sal API for inventory, we support Slack, email notifications, and last but not least we install two open source time based visualisation tools along with Zentral: Kibana4 and Prometheus. The data received by Zentral can be searched, processed and visualised in these tools.
 
