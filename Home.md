@@ -86,9 +86,9 @@ We will next present Zentral at the [macad.uk conference](http://www.macad.uk/sp
 
 ## When does Zentral fit?
 
-If you're a small to medium sized IT team, responsible for a fleet of mac clients and/or linux clients/servers. If you'd eager to combine the power of osquery, existing inventory, make use of time based event metrics over your fleet of clients into a new breed of flexible alerting and monitoring.
+If you're a small to medium sized IT team, responsible for a fleet of mac clients and/or linux clients/servers. If you'd eager to combine the power of osquery, existing inventory, make use of time based event metrics over your fleet of clients, extend your team and tools with a new breed of flexible alerting and monitoring options.
 
-If you like to have a starting point, integrate osquery with your solutions already in place, extend and build up on the modular structure of Zentral. 
+Zentral is ideal as a starting point to integrate `osquery` with solutions you have already in place, start to extend and build up with the modular structure of Zentral. 
 
 
 ## When does Zentral may not fit?
