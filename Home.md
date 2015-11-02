@@ -44,7 +44,7 @@ This diagram illustrates the main architecture areas of Zentral and some of it's
 
 ![](https://github.com/zentralopensource/zentral/wiki/images/overview.png)
 
-Zentral is build with a modular approach - we and hopefully the community will build other modules over time. The modular approach enables to expand, scale, load balanced or even replace functional elements with similar tools where needed.
+Zentral is build with a modular approach - we and hopefully the community will build other modules over time. The modular approach enables to expand, scale, load balance or even replace functional elements with similar tools where needed.
 
 
 ## Code Structure
