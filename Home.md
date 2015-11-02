@@ -38,7 +38,7 @@ A best breed of open source tools is deployed along with Zentral.Core into a ope
 First deploy option is Docker, other options will follow.
 
 ## Architecture
-Zentral is a new kind of tool. It is build in python and runs on a Django Web framework.
+Zentral is a new kind of tool. It is build in python and runs on Django Web 1.8 framework.
 
 This diagram illustrates the main architecture areas of Zentral and some of it's ecosystem components:
 
