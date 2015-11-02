@@ -6,6 +6,14 @@
 
 [Zentral](https://github.com/zentralopensource/zentral) is a new open-source project initiated by Apfelwerk in Summer/Fall 2015. [Zentral](https://github.com/zentralopensource/zentral) combines [osquery](https://osquery.io/)'s powerful endpoint inventory features with a flexible notification and action framework. This enables one to identify and react to changes on OS X and Linux clients. Zentral consolidates the osquery information with inventory data from client management suites, e.g. JAMF Casper Suite and Sal. All details and events stored in a full text search engine.
 
+
+- Distribute osquery configurations 
+- Trigger notifications on osquery results
+- Store events in ElasticSearch 
+- Integrate with Kibana4 + Prometheus  
+- Integrate with JAMF Inventory / JSS-API
+- Munki inventory support via Sal
+
 The project is under development, new features as well as improved documentation, more tutorials will released over time. 
 
 ## Features
