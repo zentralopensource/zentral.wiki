@@ -8,42 +8,52 @@
 
 
 - Distribute osquery configurations 
-- Trigger notifications on osquery results
+- Distribute Santa configurations 
+- Trigger notifications for osquery results
+- Trigger notifications for Google Santa policies
 - Store events in ElasticSearch 
-- Integrate with Kibana4 + Prometheus  
+- Integrate with Kibana4 + Prometheus 
 - Integrate with JAMF Inventory / JSS-API
 - Munki inventory support via Sal
 
-The project is under development, new features as well as improved documentation, more tutorials will released over time. 
+The project is under development, new features as well as improved documentation, more tutorials will released over time.
 
 ## Features
 
-Zentral is a new kind of tool. It will initially help #macadmins as an answer for the question: 
+Zentral is a new kind of tool. It will initially help #macadmins as an answer for the question:
 
-> How can I run a TLS server for osquery? 
+> How can I run a TLS server for osquery?
 
-We provide a central TLS server for osquery configurations and we add on the concept of probes with zentral/osquery - multiple osquery configurations can be combined with multiple actions and notifications. We already integrate with JAMF JSS, Sal API for inventory, we support Slack, email notifications, and last but not least we install two open source time based visualisation tools along with Zentral: Kibana4 and Prometheus. The data received by Zentral can be searched, processed and visualised in these tools.
+We provide a central TLS server for osquery configurations and we add on the concept of probes with zentral/osquery - multiple osquery configurations can be combined with multiple actions and notifications. We already integrate with JAMF JSS, Sal API for inventory, we support Slack, SMS, email and push notifications, and last but not least we install two open source time based visualisation tools along with Zentral: Kibana4 and Prometheus. The data received by Zentral can be searched, processed and visualised in these tools.
 
 Zentral's main features are:
 
 - Gateway to connect a full stack of open source software
 - Provide multiple configurations for [osquery](https://osquery.io/) via a pull model over HTTPS
-- Combine [osquery](https://osquery.io/) results with flexible notifications and configurable actions
+- Combine [osquery](https://osquery.io/) or [Santa](https://github.com/google/santa/blob/master/README.md) results with flexible notifications and configurable actions
 - Metrics stored into in a full text search engine for time based processing
-- Connects with existent inventory, for OS X clients managed with Munki (SAL) or JAMF CasperSuite 
+- Connects with existent inventory, for OS X clients managed with Munki (SAL) or JAMF CasperSuite
+
+Supported Actions/Notifications:
+- Slack (notify into specific channels)
+- Zendesk (ticket creation)
+- Email (send email to groups/individuals)
+- Push notifications (via PushoverAPI to iOS, Android, etc.)
+- JSS API (change group membership)
 
 ## Components
-Zentral follows a modular approach and consists of multiple components. At it's core it is the intelligence to provide filtering and is a processing framework to interface with other tools. 
+Zentral follows a modular approach and consists of multiple components. At it's core it is the intelligence to provide filtering and is a processing framework to interface with other tools.
 A best breed of open source tools is deployed along with Zentral.Core into a operational state when you deploy and run Zentral.
 
 - [Redis](<http://redis.io>) in-memory cache, used for event queues.
 - [PostgreSQL](<http://www.postgresql.org/docs/>) persistent database for inventory and metadata.
 - [ElasticSearch](<https://www.elastic.co/products/elasticsearch>), full-text search database for all event data
-- [Kibana4](<https://www.elastic.co/products/kibana>), real-time analytics and visualization platform for events 
-- [Prometheus](<http://prometheus.io>), monitoring system with a time series database 
+- [Kibana4](<https://www.elastic.co/products/kibana>), real-time analytics and visualization platform for events
+- [Prometheus](<http://prometheus.io>), monitoring system with a time series database
+- [Nginx](<http://nginx.org>), high performance web server
 
 *Note*:
-First deploy option is Docker, other options will follow.
+First deploy option is Docker (for testing Zentral), other options for a scalable deployment will follow (Ansible, etc.).
 
 ## Architecture
 Zentral is a new kind of tool. It is build in python and runs on Django Web 1.8 framework.
@@ -57,9 +67,9 @@ Zentral is build with a modular approach - we and hopefully the community will b
 
 ## Code Structure
 Zentral is build in pure Python and is running in the Django Web Framework.
-Latest code restructure enables us to run `osquery` and `inventory` as Django Apps. 
+Latest code restructure enables us to run `osquery` and `inventory` as Django Apps.
 Our goal is to enable Zentral.core and other Zentral components to run along with other Django Apps for future benefit.
-Currently we omitted to protect the Zentral Web interface with other than `.htaccess` - we think Django provides good solutions for access management and LDAP but rather love first to connect with other Django based Projects 
+Currently we omitted to protect the Zentral Web interface with other than `.htaccess` - we think Django provides good solutions for access management and LDAP but rather love first to connect with other Django based Projects
 like `Manana` by Oxford-IT, `Sal` by Graham Gilbert, `MunkiWebAdmin2` by Greg Neagle to work towards a unified approach.
 
 
@@ -67,28 +77,29 @@ like `Manana` by Oxford-IT, `Sal` by Graham Gilbert, `MunkiWebAdmin2` by Greg Ne
 
 We have released Zentral as Docker image first, best follow the [Zentral on Docker Tutorial](<https://github.com/zentralopensource/docs/blob/master/zentral-docker-tutorial.md>) to get started.
 
-Other Documentation i.e. Zentral Configuration Documentation is currently a *work in progress*. 
+Additional documentation i.e. Zentral configuration, client enrollment, Santa setup, is currently a *work in progress*:
 
-- Find Zentral Configuration Documentation [here](<https://github.com/zentralopensource/docs/blob/master/zentral-configuration-doku.md>).
-- Find Zentral Client Setup Documentation [here]
-(<https://github.com/zentralopensource/docs/blob/master/zentral-configuration-doku.md>)
+- [Zentral Configuration setup](https://github.com/zentralopensource/docs/blob/master/zentral-configuration-doku.md)
+- [Probe examples](https://github.com/zentralopensource/docs/blob/master/zentral-create-probes.md)
+- [Client setup](https://github.com/zentralopensource/docs/blob/master/zentral-client-enroll.md)
+- [Zentral Web interface](https://github.com/zentralopensource/docs/blob/master/zentral-web-interface.md)
 
-We soon move all our documentation to: <http://zentral.readthedocs.org/en/latest/>
+Note: We soon move all our documentation to: <http://zentral.readthedocs.org/en/latest/>
 
 ## Deployment
-Initially we provide source code and a Docker image to deploy Zentral <https://hub.docker.com/r/zentral/zentral/>. 
+Initially we provide source code and a Docker image to deploy Zentral <https://hub.docker.com/r/zentral/zentral/>.
 We will work on release other deployment options, internally we use Ansible to deploy Zentral to our server.
- 
+
 ## Status
 
-Zentral is currently under development and still far from being stable or fully ready to be used in production. 
+Zentral is currently under development and still far from being stable or fully ready to be used in production.
 Inventory can be taken from a JSS, we also support Sal as an inventory source for clients using Munki for management.
-Current notifications are Slack, email and JSS API calls. We are considering many other notifications and sources for inventory. 
+Current notifications are Slack, email and JSS API calls. We are considering many other notifications and sources for inventory.
 Visualization is Kibana4 and Prometheus, the provided Zentral [Docker image](<https://hub.docker.com/r/zentral/zentral/>) will run both tools along with Zentral.
 
 Zentral is not ready for production but ready for contribution.
 
-*Note:* 
+*Note:*
 We will next present Zentral at the [macad.uk conference](http://www.macad.uk/speakers/) in Feb 2016 in London.
 
 
@@ -97,7 +108,7 @@ We will next present Zentral at the [macad.uk conference](http://www.macad.uk/sp
 
 If you're a small to medium sized IT team, responsible for a fleet of mac clients and/or linux clients/servers. If you'd eager to combine the power of osquery, existing inventory, make use of time based event metrics over your fleet of clients, extend your team and tools with a new breed of flexible alerting and monitoring options.
 
-Zentral is ideal as a starting point to integrate `osquery` with solutions you have already in place, start to extend and build up with the modular structure of Zentral. 
+Zentral is ideal as a starting point to integrate `osquery` with solutions you have already in place, start to extend and build up with the modular structure of Zentral.
 
 
 ## When does Zentral may not fit?
