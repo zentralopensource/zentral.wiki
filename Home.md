@@ -92,6 +92,7 @@ Additional documentation i.e. Zentral configuration, client enrollment, Santa se
 - [Zentral client setup](https://github.com/zentralopensource/docs/blob/master/zentral-client-enroll.md)
 - [Zentral create probes for osquery/santa](https://github.com/zentralopensource/docs/blob/master/zentral-create-probes.md)
 - [Zentral docker-commands](https://github.com/zentralopensource/docs/blob/master/zentral-docker-cmd.md)
+- [Zentral AWS setup commands](https://github.com/zentralopensource/docs/blob/master/zentral-aws-cmd.md)
 - [Zentral Web interface](https://github.com/zentralopensource/docs/blob/master/zentral-web-interface.md)
 - [Zentral Google Santa notes](https://github.com/zentralopensource/docs/blob/master/zentral-santa-tutorial.md)
 
