@@ -1,0 +1,1 @@
+* [Deployment](https://github.com/zentralopensource/zentral/wiki/zentral-deployment.md)
