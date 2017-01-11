@@ -96,14 +96,14 @@ Zentral is build with a modular approach - we will build other modules over time
 
 ## Documentation links
 
-- [Zentral deploy options](https://github.com/zentralopensource/zentral/wiki/zentral-deployment.md )
-- [Zentral tutorial reference](<https://github.com/zentralopensource/zentral/wiki/zentral-tutorial-ref.md>)
-- [Zentral client enrollment](https://github.com/zentralopensource/zentral/wiki/zentral-client-enroll.md)
-- [Zentral docker-commands](https://github.com/zentralopensource/zentral/wiki/zentral-docker-cmd.md)
-- [Zentral AWS setup ](https://github.com/zentralopensource/zentral/wiki/zentral-aws-setup.md)
-- [Zentral GoogleCloud setup ](https://github.com/zentralopensource/zentral/wiki/zentral-gcloud-setup.md)
-- [Zentral Vagrant setup ](https://github.com/zentralopensource/zentral/wiki/zentral-vagrant-setup.md)
-- [Zentral Web interface](https://github.com/zentralopensource/zentral/wiki/zentral-web-interface.md)
+- [Zentral deploy options](https://github.com/zentralopensource/zentral/wiki/docs/zentral-deployment.md )
+- [Zentral tutorial reference](<https://github.com/zentralopensource/zentral/wiki/docs/zentral-tutorial-ref.md>)
+- [Zentral client enrollment](https://github.com/zentralopensource/zentral/wiki/docs/zentral-client-enroll.md)
+- [Zentral docker-commands](https://github.com/zentralopensource/zentral/wiki/docs/zentral-docker-cmd.md)
+- [Zentral AWS setup ](https://github.com/zentralopensource/zentral/wiki/docs/zentral-aws-setup.md)
+- [Zentral GoogleCloud setup ](https://github.com/zentralopensource/zentral/wiki/docs/zentral-gcloud-setup.md)
+- [Zentral Vagrant setup ](https://github.com/zentralopensource/zentral/wiki/docs/zentral-vagrant-setup.md)
+- [Zentral Web interface](https://github.com/zentralopensource/zentral/wiki/docs/zentral-web-interface.md)
 
 ## Deployment
 
@@ -146,4 +146,4 @@ If you're a large enterprise, have a dedicated budget and resources for big data
 19+ Episodes of tutorials to get started:
 
 Documentation for the tutorial videos:
-<https://github.com/zentralopensource/zentral/wiki/zentral-tutorial-ref.md>
+<https://github.com/zentralopensource/zentral/wiki/docs/zentral-tutorial-ref.md>
