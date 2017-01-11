@@ -7,11 +7,11 @@ This document will help you to start [Zentral](https://github.com/zentralopensou
 
 For setup we use the `gcloud` command line tool, the tool is installed as part of the the Google Cloud SDK. The Google Cloud SDK is available [here](https://cloud.google.com/sdk/)
 
-*Note: We also provide a guide for Amazon AWS, please look [here](<https://github.com/zentralopensource/zentral/wiki/zentral-aws-setup.md>).*
+*Note: We also provide a guide for Amazon AWS, please look [here](<https://github.com/zentralopensource/zentral/wiki/zentral-aws-setup>).*
 
 ## Overview
 
-This is a guide to run a fully working [Zentral](https://github.com/zentralopensource/zentral) on Google Cloud. 
+This is a guide to run a fully working [Zeal](https://github.com/zentralopensource/zentral) on Google Cloud. 
 We show how to create a instance of Zentral based on our publicly available **Zentral all in one** pre-build image. The pre-build image is build with Packer, Ansible is used as provisioner. 
 
 1. It's useful to have the Google Cloud documentation at hand, please start to look into the [Quickstarts](https://cloud.google.com/sdk/docs/quickstarts) and know about the `gcloud` CLI [Reference](https://cloud.google.com/sdk/gcloud/reference/).

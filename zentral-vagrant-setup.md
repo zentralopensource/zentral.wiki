@@ -9,7 +9,7 @@ For evaluation we use [Vagrant](https://www.vagrantup.com/docs/) to launch a loc
 
 The box is publically hosted here: <https://atlas.hashicorp.com/zentral/boxes/all-in-one>
 
-*Note: We also provide a guide for a Cloud based setups - please look [here](https://github.com/zentralopensource/zentral/wiki/zentral-gcloud-setup.md) for Google Cloud and [here](<https://github.com/zentralopensource/zentral/wiki/zentral-aws-setup.md>) for Amazon AWS setup.*
+*Note: We also provide a guide for a Cloud based setups - please look [here](https://github.com/zentralopensource/zentral/wiki/zentral-gcloud-setup) for Google Cloud and [here](<https://github.com/zentralopensource/zentral/wiki/zentral-aws-setup>) for Amazon AWS setup.*
 
 ## Overview
 

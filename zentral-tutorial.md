@@ -38,44 +38,44 @@ We hope to help you get started, stay up to date with Zentral, learn about and g
 If you can't wait any longer now - [start a 17 episode video tutorial here](<https://goo.gl/S4o8KF>) - also don't forget to return and review  summary section below, especially if you'd need to jump again into specific topics like learning more on osquery, craeting probes, or how to do a quick client enrollment for one of the technologies covered.
 
 ##### Pre-requisites
-- Prepare a 3rd party Signed TLS/SSL certificate (mandatory) - [Details](https://github.com/zentralopensource/zentral/wiki/zentral-tutorial-ref.md) and [Video \#00](<https://www.youtube.com/watch?v=01J3HPrZ-04>)
+- Prepare a 3rd party Signed TLS/SSL certificate (mandatory) - [Details](https://github.com/zentralopensource/zentral/wiki/zentral-tutorial-ref) and [Video \#00](<https://www.youtube.com/watch?v=01J3HPrZ-04>)
 
 ##### Installation / Setup
 
-- Install Docker and docker-compose - [Details](https://github.com/zentralopensource/zentral/wiki/zentral-tutorial-ref.md) and [Video \#01](https://www.youtube.com/watch?v=gmF0jaDbZ7o)
-- Install Zentral with docker-compose - [Details](https://github.com/zentralopensource/zentral/wiki/zentral-tutorial-ref.md) and [Video \#01](https://www.youtube.com/watch?v=gmF0jaDbZ7o)
-- Update Zentral with git and docker-compose - [Details](https://github.com/zentralopensource/zentral/wiki/zentral-tutorial-ref.md) and [Video \#15](<https://www.youtube.com/watch?v=_G2LH00sJFs>)
+- Install Docker and docker-compose - [Details](https://github.com/zentralopensource/zentral/wiki/zentral-tutorial-ref) and [Video \#01](https://www.youtube.com/watch?v=gmF0jaDbZ7o)
+- Install Zentral with docker-compose - [Details](https://github.com/zentralopensource/zentral/wiki/zentral-tutorial-ref) and [Video \#01](https://www.youtube.com/watch?v=gmF0jaDbZ7o)
+- Update Zentral with git and docker-compose - [Details](https://github.com/zentralopensource/zentral/wiki/zentral-tutorial-ref) and [Video \#15](<https://www.youtube.com/watch?v=_G2LH00sJFs>)
 
 ##### Setup / Enroll
 
-- Enroll a client with osquery to Zentral - [Details](https://github.com/zentralopensource/zentral/wiki/zentral-tutorial-ref.md) and [Video \#03](<https://www.youtube.com/watch?v=F1P0NTVLJqQ>)
-- Enroll a client with Google Santa to Zentral - [Details](https://github.com/zentralopensource/zentral/wiki/zentral-tutorial-ref.md) and [Video \#04](<https://www.youtube.com/watch?v=IKgH8WWJTaA>)
-- Enroll a client with Munki to Zentral - [Details](https://github.com/zentralopensource/zentral/wiki/zentral-tutorial-ref.md) and [Video \#02](<https://www.youtube.com/watch?v=LT7-nU0JwvE>)
+- Enroll a client with osquery to Zentral - [Details](https://github.com/zentralopensource/zentral/wiki/zentral-tutorial-ref) and [Video \#03](<https://www.youtube.com/watch?v=F1P0NTVLJqQ>)
+- Enroll a client with Google Santa to Zentral - [Details](https://github.com/zentralopensource/zentral/wiki/zentral-tutorial-ref) and [Video \#04](<https://www.youtube.com/watch?v=IKgH8WWJTaA>)
+- Enroll a client with Munki to Zentral - [Details](https://github.com/zentralopensource/zentral/wiki/zentral-tutorial-ref) and [Video \#02](<https://www.youtube.com/watch?v=LT7-nU0JwvE>)
 
 ##### Setup / Integrations
 
-- Integrate with Sal - a popular munki Dashboard - [Details](https://github.com/zentralopensource/zentral/wiki/zentral-tutorial-ref.md) and [Video \#09](<https://www.youtube.com/watch?v=E3rJ73V8WsU>), [Video \#10](<https://www.youtube.com/watch?v=C7W0v94Pv74>)
-- Integrate with Watchman Monitoring - a great tool to detect common client issues - [Details](https://github.com/zentralopensource/zentral/wiki/zentral-tutorial-ref.md) and [Video \#11](<https://www.youtube.com/watch?v=IPL03ebYcd4>)
-- Integrate with JAMF CasperSuite - [Details](https://github.com/zentralopensource/zentral/wiki/zentral-tutorial-ref.md) and [Video \#12](<https://www.youtube.com/watch?v=CoCZ7nK3UFA>)
+- Integrate with Sal - a popular munki Dashboard - [Details](https://github.com/zentralopensource/zentral/wiki/zentral-tutorial-ref) and [Video \#09](<https://www.youtube.com/watch?v=E3rJ73V8WsU>), [Video \#10](<https://www.youtube.com/watch?v=C7W0v94Pv74>)
+- Integrate with Watchman Monitoring - a great tool to detect common client issues - [Details](https://github.com/zentralopensource/zentral/wiki/zentral-tutorial-ref) and [Video \#11](<https://www.youtube.com/watch?v=IPL03ebYcd4>)
+- Integrate with JAMF CasperSuite - [Details](https://github.com/zentralopensource/zentral/wiki/zentral-tutorial-ref) and [Video \#12](<https://www.youtube.com/watch?v=CoCZ7nK3UFA>)
 
 ##### Inventory / BusinessUnits
 
-- Merge existing BusinessUnits into a "Meta BusinessUnit" - [Details](https://github.com/zentralopensource/zentral/wiki/zentral-tutorial-ref.md) and [Video \#10](<https://www.youtube.com/watch?v=C7W0v94Pv74>)
-- Activate API Enrollment for use with osquery, Santa and Munki - [Details](https://github.com/zentralopensource/zentral/wiki/zentral-tutorial-ref.md) and [Video \#02](<https://www.youtube.com/watch?v=LT7-nU0JwvE>)
-- Review event details from the client - [Details](https://github.com/zentralopensource/zentral/wiki/zentral-tutorial-ref.md) and [Video \#02](<https://www.youtube.com/watch?v=LT7-nU0JwvE>)
+- Merge existing BusinessUnits into a "Meta BusinessUnit" - [Details](https://github.com/zentralopensource/zentral/wiki/zentral-tutorial-ref) and [Video \#10](<https://www.youtube.com/watch?v=C7W0v94Pv74>)
+- Activate API Enrollment for use with osquery, Santa and Munki - [Details](https://github.com/zentralopensource/zentral/wiki/zentral-tutorial-ref) and [Video \#02](<https://www.youtube.com/watch?v=LT7-nU0JwvE>)
+- Review event details from the client - [Details](https://github.com/zentralopensource/zentral/wiki/zentral-tutorial-ref) and [Video \#02](<https://www.youtube.com/watch?v=LT7-nU0JwvE>)
 
 ##### osquery
 
-- Use ad hoc queries via distributed queries - [Details](https://github.com/zentralopensource/zentral/wiki/zentral-tutorial-ref.md) and [Video \#03](<https://www.youtube.com/watch?v=F1P0NTVLJqQ>)
-- Setup a minimalistic `osquery only` Zentral TLS server - [Details](https://github.com/zentralopensource/zentral/wiki/zentral-tutorial-ref.md) and [Video \#16](<https://www.youtube.com/watch?v=6SvnfmncrD4>)
+- Use ad hoc queries via distributed queries - [Details](https://github.com/zentralopensource/zentral/wiki/zentral-tutorial-ref) and [Video \#03](<https://www.youtube.com/watch?v=F1P0NTVLJqQ>)
+- Setup a minimalistic `osquery only` Zentral TLS server - [Details](https://github.com/zentralopensource/zentral/wiki/zentral-tutorial-ref) and [Video \#16](<https://www.youtube.com/watch?v=6SvnfmncrD4>)
 
 ##### Setup / Probes
 
-- Setup Santa, create a Probe to blacklist and notify - [Details](https://github.com/zentralopensource/zentral/wiki/zentral-tutorial-ref.md) and [Video \#06](<https://www.youtube.com/watch?v=2YEdNs6VwTs>), [Video \#07](<https://www.youtube.com/watch?v=8o8EwaaHOrU>)
-- Detect and block evil Ransomeware with Santa, osquery and Zentral - [Details](https://github.com/zentralopensource/zentral/wiki/zentral-tutorial-ref.md) and [Video \#13](<https://www.youtube.com/watch?v=GzZewrXbO-s>)
+- Setup Santa, create a Probe to blacklist and notify - [Details](https://github.com/zentralopensource/zentral/wiki/zentral-tutorial-ref) and [Video \#06](<https://www.youtube.com/watch?v=2YEdNs6VwTs>), [Video \#07](<https://www.youtube.com/watch?v=8o8EwaaHOrU>)
+- Detect and block evil Ransomeware with Santa, osquery and Zentral - [Details](https://github.com/zentralopensource/zentral/wiki/zentral-tutorial-ref) and [Video \#13](<https://www.youtube.com/watch?v=GzZewrXbO-s>)
 
 ##### Setup / Actions
 
-- Setup Slack integration with WebHooks - [Details](https://github.com/zentralopensource/zentral/wiki/zentral-tutorial-ref.md) and [Video \#05](<https://www.youtube.com/watch?v=YSjdgO7p2mU>)
-- Create custom links to external web services - [Details](https://github.com/zentralopensource/zentral/wiki/zentral-tutorial-ref.md) and [Video \#08](<https://www.youtube.com/watch?v=aVBGjtuy6EU>)
-- Use template overwrites to MunkireportPHP and other systems - [Details](https://github.com/zentralopensource/zentral/wiki/zentral-tutorial-ref.md) and [Video \#14](<https://www.youtube.com/watch?v=BfTteF2Y62A>)
+- Setup Slack integration with WebHooks - [Details](https://github.com/zentralopensource/zentral/wiki/zentral-tutorial-ref) and [Video \#05](<https://www.youtube.com/watch?v=YSjdgO7p2mU>)
+- Create custom links to external web services - [Details](https://github.com/zentralopensource/zentral/wiki/zentral-tutorial-ref) and [Video \#08](<https://www.youtube.com/watch?v=aVBGjtuy6EU>)
+- Use template overwrites to MunkireportPHP and other systems - [Details](https://github.com/zentralopensource/zentral/wiki/zentral-tutorial-ref) and [Video \#14](<https://www.youtube.com/watch?v=BfTteF2Y62A>)

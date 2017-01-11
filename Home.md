@@ -100,10 +100,10 @@ Zentral is build with a modular approach - we will build other modules over time
 - [Zentral tutorial reference](<https://github.com/zentralopensource/zentral/wiki/zentral-tutorial-ref>)
 - [Zentral client enrollment](https://github.com/zentralopensource/zentral/wiki/zentral-client-enroll)
 - [Zentral docker-commands](https://github.com/zentralopensource/zentral/wiki/zentral-docker-cmd)
-- [Zentral AWS setup ](https://github.com/zentralopensource/zentral/wiki/zentral-aws-setup.md)
-- [Zentral GoogleCloud setup ](https://github.com/zentralopensource/zentral/wiki/zentral-gcloud-setup.md)
-- [Zentral Vagrant setup ](https://github.com/zentralopensource/zentral/wiki/zentral-vagrant-setup.md)
-- [Zentral Web interface](https://github.com/zentralopensource/zentral/wiki/zentral-web-interface.md)
+- [Zentral AWS setup ](https://github.com/zentralopensource/zentral/wiki/zentral-aws-setup)
+- [Zentral GoogleCloud setup ](https://github.com/zentralopensource/zentral/wiki/zentral-gcloud-setup)
+- [Zentral Vagrant setup ](https://github.com/zentralopensource/zentral/wiki/zentral-vagrant-setup)
+- [Zentral Web interface](https://github.com/zentralopensource/zentral/wiki/zentral-web-interface)
 
 ## Deployment
 

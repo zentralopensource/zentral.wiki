@@ -18,7 +18,7 @@ We show how to launch a instance of Zentral based on our publicly available **Ze
 
 2. Read the requirements - you need to be able locate our public AMI from available region, use AWS created ssh-keys, set up a security group and choose the right Instance Type for EC2. 
 
-3. Read the intersection on configuration files in Zentral. Details are important, we strongly recommend to change the default htaccess protection in `zentral.htpasswd` file, and you may want to enable integrations for 3rd party services in the `base.json` file.
+3. Read the intersection on configuration files in Zentral. Details are important, you may want to enable integrations for 3rd party services in the `base.json` file.
 
 4. We provide a sequence of steps in the AWS EC2 section and launch a pre-build "Zentral all in one" AMI. 
 

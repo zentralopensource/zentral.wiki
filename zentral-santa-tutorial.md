@@ -144,7 +144,7 @@ Signing chain:
 
 ## Create a Probe to Blacklist Firefox
 
-The probe has to be loaded with the zentral-conf, read more [here](<https://github.com/zentralopensource/zentral/wiki/zentral-create-probes.md>)
+The probe has to be loaded with the zentral-conf, read more [here](<https://github.com/zentralopensource/zentral/wiki/zentral-create-probes>)
 
 ```
 {"name":"testsanta",

@@ -6,7 +6,6 @@ To change the `zentral` configuration, edit files in `/home/zentral/conf` on the
 
 - `base.json` - edit here for the main configuration like adding actions, integrations, etc. 
 - `contacts.json` edit here for contacts of admins, admin-groups to notify via email, SMS
-- `zentral.htpasswd` edit here for change the password htaccess protected Zentral web interface, Kibana, Prometheus
 - `nginx/conf.d/zentral.conf` edit here for nginx based settings
 - `tls` in this directory exchange certificate files with your own full chain of 3rd party signed TLS/SSL certs
 
