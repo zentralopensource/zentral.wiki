@@ -104,7 +104,7 @@ Please enter your numeric choice:
 **Start your Instance**
 
 1. Start the instance, make sure you provide names matching your project
-`gcloud compute instances create zentral-demo --image-project=zentral-demo --image=zentral-all-in-one`
+`gcloud compute instances create zentral-demo --image-project=YOUR_PROJECT_NAME --image=zentral-all-in-one`
 
 2. You'll likely need to pick a zone, ensure you use the same zone as your Project.
 
