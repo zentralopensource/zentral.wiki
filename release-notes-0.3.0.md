@@ -24,7 +24,7 @@ All the workers are launched from the same `django` command: `runworkers`. We in
 
 2. Remove the old services.
 
-    ```
+    ```bash
     sudo systemctl disable zentral_store_worker \
                            zentral_processor_worker \
                            zentral_inventory_worker
@@ -32,7 +32,7 @@ All the workers are launched from the same `django` command: `runworkers`. We in
 
 3. Create the new service file `/etc/systemd/system/zentral_workers.service`:
 
-    ```
+    ```ini
     [Unit]
     Description=Zentral Workers
     
@@ -48,7 +48,7 @@ All the workers are launched from the same `django` command: `runworkers`. We in
 
 4. Enable and start the new service
 
-    ```
+    ```bash
     sudo systemctl enable zentral_workers && sudo sudo systemctl start zentral_workers
     ```
 
@@ -84,7 +84,7 @@ All the workers are launched from the same `django` command: `runworkers`. We in
     
 6. restart prometheus
 
-    ```
+    ```bash
     sudo systemctl restart prometheus
     ```
 
@@ -92,13 +92,13 @@ All the workers are launched from the same `django` command: `runworkers`. We in
 
 1. Install logstash
 
-    ```
+    ```bash
     sudo apt install logstash
     ```
     
 2. Copy the jamf beat configuration
     
-    ```
+    ```bash
     sudo cp /home/zentral/app/releases/current/conf/logstash/docker/logstash/jamf_beat.cfg \
             /etc/logstash/conf.d/
     ```
@@ -107,6 +107,6 @@ All the workers are launched from the same `django` command: `runworkers`. We in
 
 4. Enable and start logstash
 
-    ```
+    ```bash
     /bin/systemctl daemon-reload && /bin/systemctl enable logstash.service && /bin/systemctl start logstash
     ```
