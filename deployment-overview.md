@@ -53,10 +53,10 @@ A script is also provided to automatically configure Zentral and Nginx with Let'
 
 Available tutorial to help you setup Zentral on:
 
-* [Amazon Amazon Web Services](deployment-aws.md)
-* [Google Cloud Platform](deployment-gcp.md)
-* [Vagrant](deployment-vagrant.md)
-* [VMWare](deployment-vmware.md)
+* [Amazon Amazon Web Services](deployment-aws)
+* [Google Cloud Platform](deployment-gcp)
+* [Vagrant](deployment-vagrant)
+* [VMWare](deployment-vmware)
 
 ## SaaS / Managed
 

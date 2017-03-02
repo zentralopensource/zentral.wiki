@@ -1,13 +1,13 @@
 ### Introduction
-* [Home](Home.md)
-* [FAQ](faq.md)
-* [Release Notes](release-notes.md)
-  * [0.3.0](release-notes-0.3.0.md)
+* [Home](Home)
+* [FAQ](faq)
+* [Release Notes](release-notes)
+  * [0.3.0](release-notes-0.3.0)
 
 ### Deployment
-* [Overview](deployment-overview.md)
-* [Docker](deployment-docker.md)
-* [Amazon Web Services](deployment-aws.md)
-* [Google Cloud Platform](deployment-gcp.md)
-* [Vagrant](deployment-vagrant.md)
-* [VMWare OVA](deployment-vmware.md)
+* [Overview](deployment-overview)
+* [Docker](deployment-docker)
+* [Amazon Web Services](deployment-aws)
+* [Google Cloud Platform](deployment-gcp)
+* [Vagrant](deployment-vagrant)
+* [VMWare OVA](deployment-vmware)
