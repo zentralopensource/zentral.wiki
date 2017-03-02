@@ -128,8 +128,10 @@ we uploaded it to popular regions (N.Virginia, Frankfurt).*
 
 1. Make sure you've set IP address in your public DNS, create an *A record* to create a FQDN like *zentral.example.com* 
 
-2. Use the following command to login to your instance ```bash
-ssh -i .ssh/ssh-key-zentral-aws.pem ubuntu@zentral.example.org```
+2. Use the following command to login to your instance 
+```
+ssh -i .ssh/ssh-key-zentral-aws.pem ubuntu@zentral.example.org
+```
 
 3. Run the  `setup.py` script, provide FQDN for the server, username and email for the login. 
 `sudo /home/zentral/app/utils/setup.py`
