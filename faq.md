@@ -1,4 +1,3 @@
-![](https://github.com/apfelwerk/Zentral/wiki/images/Zentral_base_RGB.png)
 # Zentral FAQ
 
 Frequently asked questions about Zentral are updated here.
@@ -23,7 +22,7 @@ Zentral is written in Python3 and runs in a Django 1.9 Web-Framework as TLS endp
 ## It looks complex - can I just have the osquery feature of it ?
 Yes one’s use of tools is very different and thus Zentral is build in a highly modular fashion. If you want to run a minimalistic setup it’s a simple change in the `base.json` config to minified Zentral to a OSQuery or just a Santa TLS server. Adding integrations or re-enabling features is as simple as going minimalistic - just edit the `base.json` file and restart Zentral services.
 
-Look [here](<https://github.com/zentralopensource/zentral/wiki/zentral-tutorial-ref.md#tutorial---episode-16---setuposquery-use-osquery-tls-feature-only-create-a-minimalistic-zentral>) into our tutorial to setup a "osquery only Zentral" in less than 3 minutes.
+See [episode 16](tutorial-ref#tutorial---episode-16---setuposquery-use-osquery-tls-feature-only-create-a-minimalistic-zentral) of our video tutorials to setup a "osquery only Zentral" in less than 3 minutes.
 
 
 ## Zentral is running here, but why is there no Kibana4 included ?
@@ -43,7 +42,7 @@ If so look for info here first: <https://www.elastic.co/products/kibana>
 
 1) Look to a 10 min walk thru screencast from the Mac Brains - [Hack The Mac contest] (<https://www.youtube.com/watch?v=bDWFRntc2eQ&list=PLv__E26s_yEy5TwVRwAb-99_MA20BGhgX&index=1) in November 2015. In case you want to catch up with basic facts about *osquery, Santa, Zentral*
 
-2) Dedicate 1h of your time, start the Zentral docker-compose tutorial with a 17 track video tutorial here:  <https://github.com/zentralopensource/zentral/wiki/zentral-tutorial.md>
+2) Dedicate 1h of your time to Zentral, start the docker-compose tutorial with a [17 track video tutorial](tutorial-ref.md)
 
 ## We have a commercial SIEM tool but are unsatisfied how to integrate Macs.
 

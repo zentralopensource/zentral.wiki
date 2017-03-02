@@ -1,4 +1,3 @@
-![](https://github.com/apfelwerk/Zentral/wiki/images/Zentral_base_RGB.png)
 # Deployment
 
 We maintain different deployment methodes for Zentral.

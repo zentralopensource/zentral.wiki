@@ -7,7 +7,7 @@ This document will help you to start [Zentral](https://github.com/zentralopensou
 
 For setup we use Amazon AWS web interface to launch a EC2 instance from a pre-build AMI.
 
-*Note: We also provide a guide for a Google Cloud based setup - please look [here](https://github.com/zentralopensource/zentral/wiki/zentral-gcloud-setup).*
+*Note: We also provide a guide for a Google Cloud based setup - please look [here](deployment-gcp).*
 
 ## Overview
 
@@ -55,7 +55,7 @@ Providing URL and tokens in the `base.json` configuration file is required to co
 ## AWS / EC2 setup
 
 We have previously covered AWS setup in a tutorial video, please also look [here](https://goo.gl/2hFN4X) in case you struggle to follow the instructions.
-We have example screenshots for AWS setup [here](https://github.com/zentralopensource/zentral/wiki/images_aws), you can follow them along this document.
+We have example screenshots for AWS setup [here](images/aws), you can follow them along this document.
 
 ### AWS Management Console
 

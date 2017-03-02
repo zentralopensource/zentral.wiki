@@ -7,7 +7,7 @@ This document will help you to start [Zentral](https://github.com/zentralopensou
 
 For setup we use the `gcloud` command line tool, the tool is installed as part of the the Google Cloud SDK. The Google Cloud SDK is available [here](https://cloud.google.com/sdk/)
 
-*Note: We also provide a guide for Amazon AWS, please look [here](<https://github.com/zentralopensource/zentral/wiki/zentral-aws-setup>).*
+*Note: We also provide a guide for Amazon AWS, please look [here](deployment-aws).*
 
 ## Overview
 
@@ -55,7 +55,7 @@ Providing URL and tokens in the `base.json` configuration file is required to co
 ## Google Cloud / gcloud setup
 
 We prefer the `gcloud` CLI setup and provide examples in this document.
-Of course Google Cloud setup is also possible in Google Cloud Console GUI, with exeption that you mus upload **Zentral all in one** pre-build image using provided `gcloud` command. We have example screenshots for Google Cloud setup [here](https://github.com/zentralopensource/zentral/wiki/images_gcloud), you can follow them along this document. 
+Of course Google Cloud setup is also possible in Google Cloud Console GUI, with exeption that you mus upload **Zentral all in one** pre-build image using provided `gcloud` command. We have example screenshots for Google Cloud setup [here](images/gcp), you can follow them along this document. 
 
 ### Google Cloud Console
 

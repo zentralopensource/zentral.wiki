@@ -9,7 +9,7 @@ For evaluation we use [Vagrant](https://www.vagrantup.com/docs/) to launch a loc
 
 The box is publically hosted here: <https://atlas.hashicorp.com/zentral/boxes/all-in-one>
 
-*Note: We also provide a guide for a Cloud based setups - please look [here](https://github.com/zentralopensource/zentral/wiki/zentral-gcloud-setup) for Google Cloud and [here](<https://github.com/zentralopensource/zentral/wiki/zentral-aws-setup>) for Amazon AWS setup.*
+*Note: We also provide a guide for [Google Cloud Platform](deployment-gcp) and [Amazon Web Services](deployment-aws) cloud based setups.*
 
 ## Overview
 
@@ -38,7 +38,7 @@ You need to have the following already in place to start deployment of **Zentral
 
 ## Vagrant / VirtualBox setup
 
-We have some example screenshots for Vagrant based setup [here](https://github.com/zentralopensource/zentral/wiki/images_vagrant), you can follow them along this document.
+We have some example screenshots for Vagrant based setup [here](images/vagrant), you can follow them along this document.
 
 ### Vagrant Commands
 

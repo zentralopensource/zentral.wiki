@@ -1,51 +1,47 @@
-# Reference - Zentral tutorial
+# Video tutorials
 
-This is a short command reference for the Zentral - Info Overview and deep dive [video tutorial](<https://www.youtube.com/playlist?list=PLv__E26s_yEy5TwVRwAb-99_MA20BGhgX>)
+A list of the [available video tutorials](https://www.youtube.com/playlist?list=PLv__E26s_yEy5TwVRwAb-99_MA20BGhgX) with the commands or configuration bits used in them.
 
-In this reference we refer to episodes that require some text editing or commands in terminal.
+## A few docker commands
 
+Here is a short overview of basic commands run with docker-compose.
 
-*Technical info:
-In this tutorial we have used a Ubuntu1404LTS VM, using 1 core, 1024MB Ram with a ESXi 6 hypervisor installed on a MacMini 6,2*
+### Start Zentral with docker compose
 
-
----
-# Docker commands
-
-### Basic commands for docker-compose
-Here is a short overview of basic commands to use docker-compose.
-
-#### Start Zentral with docker compose
-```
+```bash
 docker-compose up -d
 ```
 
-#### For a complete restart of Zentral
-```
+### For a complete restart of Zentral
+
+```bash
 docker-compose stop
 docker-compose up -d
 ```
 
-#### Verify containers running docker-compose
-```
+### Verify containers running docker-compose
+
+```bash
 docker-compose ps
 ```
 
-#### Setup user to login
-```
+### Setup user to login
+
+```bash
 docker-compose run --rm web createuser user_name user_name@example.org --superuser 
 ```
+
 You get a link to set password in return from the container.
 
 #### Stop & remove all containers (you will loose previous data !!!)
-*Attention this command will destroy data*
+*Warning! this command will destroy previously saved data*
 
 ```
 docker-compose stop && docker-compose rm -f
 ```
 
 ---
-## Tutorial - Episode 01 - Setup/Docker: Start Zentral with docker-compose
+## Episode 01 - Setup/Docker: Start Zentral with docker-compose
 
 [Tutorial Video](<https://www.youtube.com/watch?v=gmF0jaDbZ7o&index=3&list=PLv__E26s_yEy5TwVRwAb-99_MA20BGhgX>)
 
@@ -77,7 +73,7 @@ docker-compose up -d
 ```
 
 ---
-## Tutorial - Episode 05 - Setup/Actions: enable Zentral notifications to Slack, use Slack WebHooks
+## Episode 05 - Setup/Actions: enable Zentral notifications to Slack, use Slack WebHooks
 
 [Tutorial Video](https://www.youtube.com/watch?v=YSjdgO7p2mU&list=PLv__E26s_yEy5TwVRwAb-99_MA20BGhgX&index=7)
 
@@ -86,6 +82,7 @@ An example action for a Slack WebHook, insert your edited version to `base.json`
 *Tip: make sure your webhook URL looks slightly different to the one in our example below!*
 
 ### Enable slack notification action
+
 ```
 "slack_notify": {
   "backend": "zentral.core.actions.backends.slack",
@@ -93,8 +90,7 @@ An example action for a Slack WebHook, insert your edited version to `base.json`
 },
 ```
 
----
-## Tutorial - Episode 06 Setup/Santa: Create your first probe, use santactl to checksum binaries
+## Episode 06 Setup/Santa: Create your first probe, use santactl to checksum binaries
 
 [Tutorial Video](https://www.youtube.com/watch?v=2YEdNs6VwTs&list=PLv__E26s_yEy5TwVRwAb-99_MA20BGhgX&index=8)
 
@@ -134,31 +130,32 @@ Below example to whitelist Firefox 46.0.1 on OS X again.
  "actions":{}
 }
 ```
----
-## Tutorial - Episode 07 - Probe/Santa: use Santa blacklisting, test a Probe and notify to Slack
+
+## Episode 07 - Probe/Santa: use Santa blacklisting, test a Probe and notify to Slack
 
 [Tutorial Video](https://www.youtube.com/watch?v=8o8EwaaHOrU&list=PLv__E26s_yEy5TwVRwAb-99_MA20BGhgX&index=9)
 
 Enforce a santa sync with Zentral from terminal:  
-```
+
+```bash
 santactl sync
 ```
 
----
-## Tutorial - Episode 08 - Setup/External: add extra links to Zentral webinterface
+
+## Episode 08 - Setup/External: add extra links to Zentral webinterface
 
 [Tutorial Video](https://www.youtube.com/watch?v=aVBGjtuy6EU&list=PLv__E26s_yEy5TwVRwAb-99_MA20BGhgX&index=10)
 
 
-## Tutorial - Episode 10 - Inventory/Sal: setup Sal-Scripts on client, merge Business Unites in Zentral
+## Episode 10 - Inventory/Sal: setup Sal-Scripts on client, merge Business Unites in Zentral
 
 [Tutorial Video](https://www.youtube.com/watch?v=C7W0v94Pv74&index=12&list=PLv__E26s_yEy5TwVRwAb-99_MA20BGhgX)
 
-#### Connect with inventory
+### Connect with inventory
 
-Sal integration a multi-tenanted reporting dashboard for Munki - <https://github.com/salopensource/sal>
+Integration with [Sal](https://github.com/salopensource/sal), a multi-tenanted reporting dashboard for Munki
 
-```
+```json
 {
   "private_key": "whefhuef5263rqa0bb7f94grrf68u1m231927smcaefurgoup2yfziqw5vfajfcsmpcq",
   "public_key": "wqet9xqwewqe06nbww6rzs40fo",
@@ -168,14 +165,15 @@ Sal integration a multi-tenanted reporting dashboard for Munki - <https://github
 }
 ```
 
----
-## Tutorial - Episode 11 - Inventory/Watchman: setup API integration with Watchman, install Watchman on client
+
+## Episode 11 - Inventory/Watchman: setup API integration with Watchman, install Watchman on client
+
 [Tutorial Video](https://www.youtube.com/watch?v=IPL03ebYcd4&list=PLv__E26s_yEy5TwVRwAb-99_MA20BGhgX&index=13)
 
-#### Connect with inventory
-Watchman integration - <https://www.watchmanmonitoring.com/>
+### Connect with inventory
+[Watchman](https://www.watchmanmonitoring.com/) integration
 
-```
+```json
 {
   "api_key": "37423xngfsvgsbqE4Gql5nIgsgsEdxrO_A",
   "account": "your_slack",
@@ -184,14 +182,17 @@ Watchman integration - <https://www.watchmanmonitoring.com/>
 ```
 ---
 
-## Tutorial - Episode 12 - Inventory/JAMF: setup API integration with JAMF CasperSuite, link to Groups and Management
+## Episode 12 - Inventory/JAMF: setup API integration with JAMF CasperSuite, link to Groups and Management
+
 [Tutorial Video](https://www.youtube.com/watch?v=C7W0v94Pv74&index=12&list=PLv__E26s_yEy5TwVRwAb-99_MA20BGhgX)
 
-#### Connect with inventory
-Casper Suite integration - <http://www.jamfsoftware.com/products/casper-suite/>
+### Connect with inventory
 
-#### JAMF inventory via API
-```
+[jamf PRO](https://www.jamf.com/products/jamf-pro/) integration
+
+#### jamf PRO inventory via API
+
+```json
 {
   "password": "api_password",
   "user": "api_user",
@@ -202,13 +203,14 @@ Casper Suite integration - <http://www.jamfsoftware.com/products/casper-suite/>
 }
 ```
 
----
-## Tutorial - Episode 13 - OSQuery/Santa: detect KeRanger Ransomware, block binary notify with Zentral
+
+## Episode 13 - OSQuery/Santa: detect KeRanger Ransomware, block binary notify with Zentral
+
 [Tutorial Video](https://www.youtube.com/watch?v=GzZewrXbO-s&list=PLv__E26s_yEy5TwVRwAb-99_MA20BGhgX&index=15)
 
 A probe for detecting KeRanger with osquery. Actions with slack and change of a JSS group
 
-```
+```json
 {
   "name": "KeRanger_osquery_alert",
   "actions": {
@@ -234,24 +236,26 @@ A probe for detecting KeRanger with osquery. Actions with slack and change of a 
 }
 ```
 
----
-
-## Tutorial - Episode 14 - Setup/Notify: use message overwrites, link to MunkireportPHP and MonkeyBox
+## Episode 14 - Setup/Notify: use message overwrites, link to MunkireportPHP and MonkeyBox
 
 [Tutorial Video](https://www.youtube.com/watch?v=BfTteF2Y62A&index=16&list=PLv__E26s_yEy5TwVRwAb-99_MA20BGhgX)
 
-#### Zentral template overights
-Example for MunkireportPHP - a reporting tool for munki  <https://github.com/munkireport/munkireport-php>
-```
+### Zentral template overights
+
+Example for [MunkireportPHP](https://github.com/munkireport/munkireport-php), a reporting tool for Munki
+
+```markdown
 [munkireport](http://munkireport.apfelwerk.de/report/index.php?/clients/detail/{{ machine_serial_number }})
 ```
 
-Example for MonkeyBox - IT Asset Management and Password Sharing Made Easy! <https://monkeybox.com/>
-```
+Example for [MonkeyBox](https://monkeybox.com/), IT Asset Management and Password Sharing Made Easy!
+
+```markdown
 [MonkeyBox]( https://app.monkeybox.com/accounts/174/search?utf8=%E2%9C%93&q={{ machine_serial_number }} )
 ```
 
-#### body example ( Django template / Jinja2 )
+#### body example (Jinja2)
+
 ```
 Serial number: {{ machine_serial_number }}
 {% if machine_url %}Zentral URL: {{ machine_url }}{% endif %}
@@ -269,30 +273,29 @@ Event created at: {{ created_at }}
 {% endblock %}
 ```
 
----
-
-## Tutorial - Episode 15 - Setup/Docker: update Zentral with docker-compose, use GitHub for update infos
+## Episode 15 - Setup/Docker: update Zentral with docker-compose, use GitHub for update infos
 
 [Tutorial Video](https://www.youtube.com/watch?v=_G2LH00sJFs&index=17&list=PLv__E26s_yEy5TwVRwAb-99_MA20BGhgX)
 
 
-#### Git pull latest source
+### Git pull latest source
 
 Download latest Zentral code update from GitHub <https://github.com/zentralopensource/zentral>
-```
+
+```bash
 git pull
 ```
 
 Restart Zentral - rebuild after code update
 
-```
+```bash
 docker-compose stop
 docker-compose up -d
 ```
 
 ---
 
-## Tutorial - Episode 16 - Setup/OSQuery: use osquery TLS feature only, create a minimalistic Zentral
+## Episode 16 - Setup/OSQuery: use osquery TLS feature only, create a minimalistic Zentral
 
 [Tutorial Video](https://www.youtube.com/watch?v=_G2LH00sJFs&index=17&list=PLv__E26s_yEy5TwVRwAb-99_MA20BGhgX)
 
@@ -300,12 +303,14 @@ docker-compose up -d
 ### Modular Zentral - run a minimalistic osquery configuration
 
 #### Stop & remove all containers (be aware you will loose previous data !)
-```
+
+```bash
 docker-compose stop && docker-compose rm -f
 ```
 
 #### Minimal apps in base.json
-```
+
+```json
 "apps": {
   "zentral.contrib.inventory": {
     "clients": [
@@ -317,13 +322,14 @@ docker-compose stop && docker-compose rm -f
 ```
 
 #### Start all over in a minimal config
-```
+
+```bash
 docker-compose up -d
 ```
 
 #### A test query
-```
+
+```sql
 SELECT * FROM osquery_info;
 ```
 
----

@@ -89,21 +89,10 @@ Zentral is a new kind of tool. It is build in Python and runs on Django Web 1.10
 
 These diagram illustrates the some architecture areas of Zentral and some of it's ecosystem components:
 
-![](https://github.com/zentralopensource/zentral/wiki/images/overview1.png)
-![](https://github.com/zentralopensource/zentral/wiki/images/overview2.png)
+![](overview1.png)
+![](overview2.png)
 
 Zentral is build with a modular approach - we will build other modules over time. The modular approach enables to expand, scale, load balance or even replace functional elements with similar tools where needed.
-
-## Documentation links
-
-- [Zentral deploy options](https://github.com/zentralopensource/zentral/wiki/zentral-deployment)
-- [Zentral tutorial reference](<https://github.com/zentralopensource/zentral/wiki/zentral-tutorial-ref>)
-- [Zentral client enrollment](https://github.com/zentralopensource/zentral/wiki/zentral-client-enroll)
-- [Zentral docker-commands](https://github.com/zentralopensource/zentral/wiki/zentral-docker-cmd)
-- [Zentral AWS setup ](https://github.com/zentralopensource/zentral/wiki/zentral-aws-setup)
-- [Zentral GoogleCloud setup ](https://github.com/zentralopensource/zentral/wiki/zentral-gcloud-setup)
-- [Zentral Vagrant setup ](https://github.com/zentralopensource/zentral/wiki/zentral-vagrant-setup)
-- [Zentral Web interface](https://github.com/zentralopensource/zentral/wiki/zentral-web-interface)
 
 ## Deployment
 
@@ -140,10 +129,3 @@ Zentral is the one of the very few TLS based server for Google Santa
 ## When does Zentral may not fit?
 
 If you're a large enterprise, have a dedicated budget and resources for big data analytics (Hive, Splunk), and already use full Chef or Puppet managed clients, you may have other solutions in place already.
-
-## Video tutorials:
-
-19+ Episodes of tutorials to get started:
-
-Documentation for the tutorial videos:
-<https://github.com/zentralopensource/zentral/wiki/zentral-tutorial-ref.md>
