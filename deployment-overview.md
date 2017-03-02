@@ -51,14 +51,12 @@ A script is also provided to automatically configure Zentral and Nginx with Let'
 
 *Notes: You must setup DNS with valid FQDN, and set up Firewall with ports 80,443 enabled to succesfully run Let's Encrypt TLS certificate support*
 
-**Amazon AWS**
-Go [here](zentral-aws-setup) to start a tutorial for AWS based setup.
+Available tutorial to help you setup Zentral on:
 
-**Google Cloud**
-Go [here](https://github.com/zentralopensource/zentral/wiki/zentral-gcloud-setup) to start a tutorial for Google Cloud based setup.
-
-**Vagrant**
-Go [here](https://github.com/zentralopensource/zentral/wiki/zentral-vagrant-setup) to start a tutorial for VirtualBox / Vagrant based setup.
+* [Amazon Amazon Web Services](deployment-aws.md)
+* [Google Cloud Platform](deployment-gcp.md)
+* [Vagrant](deployment-vagrant.md)
+* [VMWare](deployment-vmware.md)
 
 ## SaaS / Managed
 
