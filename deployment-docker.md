@@ -16,10 +16,11 @@ When you are done with editing, go to `/home/zentral/zentral` dir (where `docker
 To start everything :
 
 ```bash
-$ sudo docker-compose up -d
+docker-compose up -d
 ```
 
-To create a superuser for login:
+You need a superuser to sign in and administrate Zentral. To create one:
+
 ```bash
 
 docker-compose run --rm web createuser henry henry@example.com --superuser                                
@@ -38,44 +39,35 @@ Password reset: https://zentral/accounts/reset/MQ/4go-77c51de3e4407t0da01f/
 For a complete restart of `zentral` :
 
 ```bash
-$ sudo docker-compose restart inventory_worker \
-                              processor_worker \
-                              store_worker \
-                              web
+docker-compose restart web workers
 ```
 
-Web server code update:
+To update zentral:
 
 ```bash
-$ sudo docker-compose pull web && \
-  sudo docker-compose up -d --no-deps web
-```
-
-Complete update:
-
-```bash
-$ sudo docker-compose pull web && \
-  sudo docker-compose up -d --no-deps inventory_worker \
-                                      processor_worker \
-                                      store_worker \
-                                      web
+git pull && docker-compose up -d --no-deps web workers
 ```
 
 List containers:
 
 ```bash
-$ sudo docker-compose ps
+docker-compose ps
 ```
 
 Follow web logs:
 
 ```bash
-$ sudo docker-compose logs web
+docker-compose logs -f web
 ```
 
 Follow nginx logs:
 
 ```bash
-$ sudo docker-compose logs nginx
+docker-compose logs -f nginx
 ```
 
+Follow workers logs:
+
+```
+docker-compose logs -f workers
+```
