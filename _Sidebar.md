@@ -12,3 +12,6 @@
 * [Google Cloud Platform](deployment-gcp)
 * [Vagrant](deployment-vagrant)
 * [VMWare OVA](deployment-vmware)
+
+### Development
+* [Recommendations for Agents](dev-recommendation-for-agents)
