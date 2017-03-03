@@ -88,11 +88,10 @@ Ideally, the agent would post status updates to a seperate API endpoint to indic
 
 Example: osquery
 
-```bash
-{'filename': 'events.cpp',
- 'line': '282',
- 'message': 'Expiring events for subscriber: disk_events (limit 1000)',
- 'severity': '1',
- 'version': '2.3.3'}
+```json
+{"filename": "events.cpp",
+ "line": "282",
+ "message": "Expiring events for subscriber: disk_events (limit 1000)",
+ "severity": "1",
+ "version": "2.3.3"}
 ```
-
