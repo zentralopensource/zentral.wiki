@@ -1,15 +1,50 @@
-## Working with the Zentral configuration and setup
+## Deploy Zentral locally with Docker for Mac
 
-In **docker-compose** based setups:
+Zentral can quickly run on a Mac with use of `docker-compose` and Docker For Mac.
 
-To change the `zentral` configuration, edit files in `/home/zentral/conf` on the server. Mainly you may edit the following:
 
-- `base.json` - edit here for the main configuration like adding actions, integrations, etc. 
-- `contacts.json` edit here for contacts of admins, admin-groups to notify via email, SMS
-- `nginx/conf.d/zentral.conf` edit here for nginx based settings
-- `tls` in this directory exchange certificate files with your own full chain of 3rd party signed TLS/SSL certs
+#### Requirements:
+- macOS 10.11 or 10.12 
+- Docker for Mac installed and started.
 
-When you are done with editing, go to `/home/zentral/zentral` dir (where `docker-compose.yml` file is located) and restart the updated services with `docker-compose` .
+#### Setup:
+Run Zentral via `docker-compose`, a setup in simple steps:
+
+1) Open the terminal and `cd` to your favourite directory. i.e. `/Users/Shared`, next download the source
+
+```
+git clone https://github.com/zentralopensource/zentral
+```
+
+2) Move into the `zentral` directory 
+
+```
+cd zentral
+```
+
+3) Start install with the docker compose command
+
+```
+docker-compose up -d
+```
+
+4) Create the superuser to login to Zentral
+
+```
+docker-compose run --rm web createuser henry henry@example.com --superuser
+```
+
+5) Copy the link, open link in browser, set your password
+
+```
+Password reset: https://zentral/accounts/reset/MQ/4k7-6eef7166b02df6c6b881/
+```
+
+6) login to Zentral
+
+next step would be to enroll a machine...
+
+----
 
 ## Commands for docker-compose
 
