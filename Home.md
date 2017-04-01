@@ -89,8 +89,8 @@ Zentral is a new kind of tool. It is build in Python and runs on Django Web 1.10
 
 These diagram illustrates the some architecture areas of Zentral and some of it's ecosystem components:
 
-![](overview1.png)
-![](overview2.png)
+![](https://github.com/zentralopensource/zentral/wiki/images/overview1.png)
+![](https://github.com/zentralopensource/zentral/wiki/images/overview2.png)
 
 Zentral is build with a modular approach - we will build other modules over time. The modular approach enables to expand, scale, load balance or even replace functional elements with similar tools where needed.
 
