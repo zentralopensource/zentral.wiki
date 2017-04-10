@@ -4,10 +4,10 @@
 
 * Better elasticsearch usage
 
- * fix index auto creation and configuration
- * Xms and Xmx in docker-compose.yml to cap the heap
- * default to 1 shard
- * log index creation
+  * fix index auto creation and configuration
+  * Xms and Xmx in docker-compose.yml to cap the heap
+  * default to 1 shard
+  * log index creation
 
 * Fix deletion of misconfigured jamf instance
 
