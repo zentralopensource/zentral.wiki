@@ -1,4 +1,4 @@
-# Release notes - v0.3.0 - 2 Mar 2017
+# Release notes - v0.3.0 - March 2, 2017
 
 ## What's new
 

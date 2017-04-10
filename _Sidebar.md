@@ -3,6 +3,7 @@
 * [Video tutorials](tutorial-ref)
 * [FAQ](faq)
 * [Release Notes](release-notes)
+  * [0.4.0](release-notes-0.4.0)
   * [0.3.0](release-notes-0.3.0)
 
 ### Deployment
