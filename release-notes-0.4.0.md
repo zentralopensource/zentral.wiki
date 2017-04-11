@@ -25,3 +25,7 @@
 
   * Option to include a Santa or Osquery release in the enrollment packages
   * SimpleMDM contrib app to manage enrollment packages
+
+## Change affecting current deployments
+
+To build a product archive including Santa, we need to extract the Santa package from the dmg release. We use `7z` for that. On an Debian or Ubuntu system, you need to install the `p7zip-full` package.
