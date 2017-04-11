@@ -192,6 +192,10 @@ Integration with [Sal](https://github.com/salopensource/sal), a multi-tenanted r
 
 #### jamf PRO inventory via API
 
+Note: For improved performance we support a Jamf Webhook based setup, have a look here: <https://www.youtube.com/watch?v=u1t8gyXrM8o>
+
+The setting below is depricated
+
 ```json
 {
   "password": "api_password",
