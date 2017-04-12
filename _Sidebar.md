@@ -14,5 +14,9 @@
 * [Vagrant](deployment-vagrant)
 * [VMWare OVA](deployment-vmware)
 
+
+### Contrib apps
+* [Monolith](monolith-reference)
+
 ### Development
 * [Recommendations for Agents](dev-recommendation-for-agents)
