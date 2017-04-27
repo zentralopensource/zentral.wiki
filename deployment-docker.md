@@ -7,6 +7,23 @@ Zentral can quickly run on a Mac with use of `docker-compose` and Docker For Mac
 - macOS 10.11 or 10.12 
 - Docker for Mac installed and started.
 
+#### Prepare (in case you run Docker for Mac):
+
+Edit /etc/hosts entry (in case you run Docker for Mac)
+
+```
+cat /etc/hosts
+##
+# Host Database
+#
+# localhost is used to configure the loopback interface
+# when the system is booting.  Do not change this entry.
+##
+127.0.0.1	localhost zentral
+255.255.255.255	broadcasthost
+::1             localhost
+```
+
 #### Setup:
 Run Zentral via `docker-compose`, a setup in simple steps:
 
