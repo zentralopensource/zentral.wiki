@@ -87,4 +87,6 @@ location /_plugin/kibana {
 }
 ```
 
-You will need to reload nginx
+You can see that Zentral still guards the access to kibana. We use the same technique (`auth_request`) as the one suggested in the Amazon docs.
+
+You will need to reload nginx.
