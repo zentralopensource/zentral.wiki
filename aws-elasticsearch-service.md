@@ -54,7 +54,7 @@ You can do that when you create the domain, or at anytime afterwards. It may tak
 
 In the zentral config for nginx, modify the `/kibana/` location.
 
-`proy_pass` URL follow this form: `http://search-zentral42-tcent3hij5z5kh384jsu38sj2m3.eu-central-1.es.amazonaws.com`;
+`proxy_pass` URL follow this form: `https://search-zentral42-tcent3hij5z5kh384jsu38sj2m3.eu-central-1.es.amazonaws.com`;
 
 ```
 location /_plugin/kibana {
