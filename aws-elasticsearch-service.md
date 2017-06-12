@@ -12,29 +12,6 @@ There are 2 ways to authenticate the requests made to an ES domain. The IP addre
 
 Get the [ARN](http://docs.aws.amazon.com/general/latest/gr/aws-arns-and-namespaces.html) of the user/group/role that is going to be use to connect to elasticsearch from Zentral. Get an access id and the corresponding secret key.
 
-## Configure the elasticsearch store to sign the requests:
-
-Add the `aws_auth` section. Edit the URLs.
-
-```json
-"elasticsearch": {
-      "frontend": true,
-      "backend": "zentral.core.stores.backends.elasticsearch",
-      "hosts": [
-        "URL OF THE ES DOMAIN:80"
-      ],
-      "aws_auth": {
-        "access_id": "ACCESS_ID",
-        "secret_key": "SECRET_KEY",
-        "region": "ES DOMAIN REGION"
-      },
-      "index": "zentral-events",
-      "kibana_base_url": "URL OF KIBANA FOR THE ES DOMAIN"
-}
-```
-
-You need to reload or restart the different Zentral components (use reload_restart.sh if it is available.)
-
 ## Attach the following policy to the ES domain
 
 User ARN follow this form: `arn:aws:iam::3748929384930:user/godzillatest`
@@ -75,7 +52,7 @@ You can do that when you create the domain, or at anytime afterwards. It may tak
 
 ## Configure NGINX as a proxy for the ES domain kibana service
 
-In the zentral config for nginx, modify the `/kibana/` location
+In the zentral config for nginx, modify the `/kibana/` location.
 
 `proy_pass` URL follow this form: `http://search-zentral42-tcent3hij5z5kh384jsu38sj2m3.eu-central-1.es.amazonaws.com`;
 
@@ -83,10 +60,52 @@ In the zentral config for nginx, modify the `/kibana/` location
 location /_plugin/kibana {
         auth_request    /admin/users/nginx/auth_request/;
         error_page      401 /401$request_uri;
-        proxy_pass      URL_OF_THE_ES_DOMAIN_KIBANA_SERVICE;
+        proxy_pass      https://FQDN of the kibana service. NO PATH!!;
 }
 ```
 
-You can see that Zentral still guards the access to kibana. We use the same technique (`auth_request`) as the one suggested in the Amazon docs.
+You can see that Zentral still guards the access to kibana. We use the technique (`auth_request`) suggested in the Amazon docs.
 
 You will need to reload nginx.
+
+## Configure Zentral to use to the ES service
+
+You need to edit `base.json`.
+
+### the elasticsearch store:
+
+Add the `aws_auth` section. Edit the hosts. Change the `kibana_base_url`.
+
+```json
+"elasticsearch": {
+      "frontend": true,
+      "backend": "zentral.core.stores.backends.elasticsearch",
+      "hosts": [
+        "https://FQDN of the search endpoint"
+      ],
+      "aws_auth": {
+        "access_id": "ACCESS_ID",
+        "secret_key": "SECRET_KEY",
+        "region": "ES DOMAIN REGION"
+      },
+      "index": "zentral-events",
+      "kibana_base_url": "/_plugin/kibana/"
+}
+```
+
+### the extra link to kibana
+
+```json
+"extra_links": [
+    {
+      "url": "/prometheus/",
+      "anchor_text": "Prometheus"
+    },
+    {
+      "url": "/_plugin/kibana/",
+      "anchor_text": "Kibana"
+    }
+  ]
+```
+
+You need to reload or restart the different Zentral components (use reload_restart.sh if it is available.)
