@@ -1,6 +1,7 @@
 ### Introduction
 * [Home](Home)
 * [Video tutorials](tutorial-ref)
+* [Zentral event types](event-types)
 * [FAQ](faq)
 * [Release Notes](release-notes)
   * [0.4.0](release-notes-0.4.0)
