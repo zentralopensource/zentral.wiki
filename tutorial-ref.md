@@ -90,7 +90,7 @@ An example action for a Slack WebHook, insert your edited version to `base.json`
 },
 ```
 
-## Episode 06 Setup/Santa: Create your first probe, use santactl to checksum binaries
+## Episode 06 (deprecated - setup via GUI possible instead) Setup/Santa: Create your first probe, use santactl to checksum binaries
 
 [Tutorial Video](https://www.youtube.com/watch?v=2YEdNs6VwTs&list=PLv__E26s_yEy5TwVRwAb-99_MA20BGhgX&index=8)
 
