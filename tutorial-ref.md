@@ -182,7 +182,7 @@ Integration with [Sal](https://github.com/salopensource/sal), a multi-tenanted r
 ```
 ---
 
-## Episode 12 - Inventory/JAMF: setup API integration with JAMF CasperSuite, link to Groups and Management
+## Episode 12 - (deprecated - a more efficient webhooks based setup in GUI available) Inventory/JAMF: setup API integration with JAMF CasperSuite, link to Groups and Management
 
 [Tutorial Video](https://www.youtube.com/watch?v=C7W0v94Pv74&index=12&list=PLv__E26s_yEy5TwVRwAb-99_MA20BGhgX)
 
