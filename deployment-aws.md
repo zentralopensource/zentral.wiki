@@ -290,7 +290,5 @@ List status for Zentral apps and workers:
 
 ```bash
 sudo systemctl status zentral_web_app
-sudo systemctl status zentral_inventory_worker
-sudo systemctl status zentral_store_worker
-sudo systemctl status zentral_processor_worker
+sudo systemctl status zentral_workers
 ```
