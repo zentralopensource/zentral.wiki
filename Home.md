@@ -76,7 +76,7 @@ We provide a central TLS server for osquery configurations and we add on the con
 Zentral follows a modular approach and consists of multiple components. At it's core it is the intelligence to provide filtering and is a processing framework to interface with other tools.
 A best breed of open source tools is deployed along with Zentral.Core into a operational state when you deploy and run Zentral.
 
-- [Redis](<http://redis.io>) in-memory cache, used for event queues.
+- [RabbitMQ](<https://www.rabbitmq.com/>) used for event queues.
 - [PostgreSQL](<http://www.postgresql.org/docs/>) persistent database for inventory and metadata.
 - [ElasticSearch](<https://www.elastic.co/products/elasticsearch>), full-text search database for all event data
 - [Kibana5](<https://www.elastic.co/products/kibana>), real-time analytics and visualization platform for events
