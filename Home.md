@@ -2,6 +2,9 @@
 
 # Zentral
 
+## Quickstart
+You're impatient? You want to try it now before reading the docs? Check [Docker](deployment-docker) for the quickest path to get you started.
+
 ## What is Zentral?
 [Zentral](https://github.com/zentralopensource/zentral) is a open source Framework and server solution to gather, process, and monitor system events and link them to an inventory.
 
