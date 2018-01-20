@@ -26,7 +26,10 @@ Zentral is a new kind of tool. It will initially help #macadmins as an answer fo
 
 > How can I run a TLS server for osquery?
 
-We provide a central TLS server for osquery configurations and we add on the concept of probes with zentral/osquery - multiple osquery configurations can be combined with multiple actions and notifications. The same apply for Google Santa, we can centraly distribute binary black/whitelist policies based on signing certificates and sha265 hashes for macOS / OS X. We already integrate with JamfPro (formerly know as JAMF JSS / Casper Suite), Watchman Monitoring, Munki, Sal API, and latest addition of FileWave for inventory. We support Slack, SMS, email, ticketing systems like Zendesk, and push notifications - last but not least we install two open source time based visualisation tools along with Zentral: Kibana5 and Prometheus. The data received by Zentral can be searched, processed and visualised in these tools.
+We provide a central TLS server for osquery configurations and we add on the concept of probes with zentral/osquery - multiple osquery configurations can be combined with multiple actions and notifications. The same apply for Google Santa, we can centraly distribute binary black/whitelist policies based on signing certificates and sha265 hashes for macOS / OS X. We already integrate with JamfPro (formerly know as JAMF JSS / Casper Suite), Watchman Monitoring, Munki, Sal API, and latest addition of FileWave for inventory. We support Slack, SMS, email, ticketing systems like Zendesk, and push notifications - last but not least we install two open source time based visualisation tools along with Zentral: Kibana 6 and Prometheus. The data received by Zentral can be searched, processed and visualised in these tools.
+
+![](https://github.com/zentralopensource/zentral/wiki/images/integrations.png)
+
 
 #### Zentral's main features are:
 
@@ -47,7 +50,7 @@ We provide a central TLS server for osquery configurations and we add on the con
 - JSS WebHooks (available in JSS 9.9x)
 - other Webhooks supported
 
-![](https://github.com/zentralopensource/zentral/wiki/images/integrations.png)
+
 
 #### Specific features
 - Distribute osquery configurations 
