@@ -47,6 +47,7 @@ We provide a central TLS server for osquery configurations and we add on the con
 - JSS WebHooks (available in JSS 9.9x)
 - other Webhooks supported
 
+![](https://github.com/zentralopensource/zentral/wiki/images/integrations.png)
 
 #### Specific features
 - Distribute osquery configurations 
