@@ -398,9 +398,89 @@ Running migrations:
   Applying inventory.0009_machinesnapshot_archived_at... OK
 ```
 
-List status for Zentral apps and workers:
+## Migration issues 
+In case you run into an migration error using above `deploy.py` tool, please manually try to run this command first 
+```
+sudo ZENTRAL_CONF_DIR=/home/zentral/conf /home/zentral/app/venv/bin/python /home/zentral/app/repository/server/manage.py import_mac_assignments
+```
+then the re-run the `sudo /home/zentral/app/utils/deploy.py` tool once more again.
+
+Here's an example: 
+
+```
+### example run ###
+sudo ZENTRAL_CONF_DIR=/home/zentral/conf /home/zentral/app/venv/bin/python /home/zentral/app/repository/server/manage.py import_mac_assignments
+Import https://standards.ieee.org/develop/regauth/oui/oui.csv
+100%|██████| 25091/25091 [01:22<00:00, 304.65it/s]
+Import https://standards.ieee.org/develop/regauth/oui28/mam.csv
+100%|██████| 2115/2115 [00:07<00:00, 283.53it/s]
+Import https://standards.ieee.org/develop/regauth/oui36/oui36.csv
+100%|██████| 2737/2737 [00:09<00:00, 289.02it/s  
+```
+
+
+
+## Zentral - performance check
+
+You can quickly see status for Zentral apps and workers:
 
 ```bash
 sudo systemctl status zentral_web_app
 sudo systemctl status zentral_workers
+```
+
+Here's an example: 
+
+```
+### example run ###
+
+sudo systemctl status zentral_web_app
+● zentral_web_app.service - Zentral Web App
+   Loaded: loaded (/etc/systemd/system/zentral_web_app.service; enabled; vendor preset: enabled)
+   Active: active (running) since Wed 2018-07-04 03:08:40 UTC; 36min ago
+  Process: 30684 ExecReload=/bin/kill -HUP $MAINPID (code=exited, status=0/SUCCESS)
+ Main PID: 1281 (gunicorn)
+    Tasks: 5
+   Memory: 216.5M
+      CPU: 12.426s
+   CGroup: /system.slice/zentral_web_app.service
+           ├─ 1281 /home/zentral/app/venv/bin/python3.5 /home/zentral/app/venv/bin/gunicorn --chdir /home/zentral/app/releases/current/server -b 0.0.0.0:8000 -w 4 --a
+           ├─30688 /home/zentral/app/venv/bin/python3.5 /home/zentral/app/venv/bin/gunicorn --chdir /home/zentral/app/releases/current/server -b 0.0.0.0:8000 -w 4 --a
+           ├─30690 /home/zentral/app/venv/bin/python3.5 /home/zentral/app/venv/bin/gunicorn --chdir /home/zentral/app/releases/current/server -b 0.0.0.0:8000 -w 4 --a
+           ├─30692 /home/zentral/app/venv/bin/python3.5 /home/zentral/app/venv/bin/gunicorn --chdir /home/zentral/app/releases/current/server -b 0.0.0.0:8000 -w 4 --a
+           └─30693 /home/zentral/app/venv/bin/python3.5 /home/zentral/app/venv/bin/gunicorn --chdir /home/zentral/app/releases/current/server -b 0.0.0.0:8000 -w 4 --a
+
+Jul 04 03:38:39 zentral.example.com gunicorn[1281]: 2018-07-04 03:38:39,574 PID30688 base_extras INFO App zentral.contrib.nagios w/o main menu config
+Jul 04 03:38:39 zentral.example.com gunicorn[1281]: 2018-07-04 03:38:39,588 PID30688 base_extras INFO App zentral.core.probes w/o setup menu config
+Jul 04 03:38:39 zentral.example.com gunicorn[1281]: 2018-07-04 03:38:39,589 PID30688 base_extras INFO App zentral.contrib.inventory w/o setup menu config
+Jul 04 03:38:49 zentral.example.com gunicorn[1281]: 2018-07-04 03:38:49,827 PID30690 base_extras INFO App zentral.contrib.munki w/o main menu config
+Jul 04 03:38:49 zentral.example.com gunicorn[1281]: 2018-07-04 03:38:49,831 PID30690 base_extras INFO App zentral.contrib.santa w/o main menu config
+Jul 04 03:38:49 zentral.example.com gunicorn[1281]: 2018-07-04 03:38:49,831 PID30690 base_extras INFO App zentral.contrib.jamf w/o main menu config
+Jul 04 03:38:49 zentral.example.com gunicorn[1281]: 2018-07-04 03:38:49,836 PID30690 base_extras INFO App zentral.contrib.osquery w/o main menu config
+Jul 04 03:38:49 zentral.example.com gunicorn[1281]: 2018-07-04 03:38:49,836 PID30690 base_extras INFO App zentral.contrib.nagios w/o main menu config
+Jul 04 03:38:49 zentral.example.com gunicorn[1281]: 2018-07-04 03:38:49,850 PID30690 base_extras INFO App zentral.core.probes w/o setup menu config
+Jul 04 03:38:49 zentral.example.com gunicorn[1281]: 2018-07-04 03:38:49,851 PID30690 base_extras INFO App zentral.contrib.inventory w/o setup menu config
+
+udo systemctl status zentral_workers
+● zentral_workers.service - Zentral Workers
+   Loaded: loaded (/etc/systemd/system/zentral_workers.service; enabled; vendor preset: enabled)
+   Active: active (running) since Wed 2018-07-04 03:35:58 UTC; 9min ago
+ Main PID: 30691 (python)
+    Tasks: 13
+   Memory: 106.8M
+      CPU: 3.170s
+   CGroup: /system.slice/zentral_workers.service
+           ├─30691 /home/zentral/app/venv/bin/python server/manage.py runworkers --prometheus-sd-file /home/zentral/conf/prometheus_sd/workers.yml --prometheus-base-p
+           ├─30707 /home/zentral/app/venv/bin/python server/manage.py runworkers --prometheus-sd-file /home/zentral/conf/prometheus_sd/workers.yml --prometheus-base-p
+           ├─30708 /home/zentral/app/venv/bin/python server/manage.py runworkers --prometheus-sd-file /home/zentral/conf/prometheus_sd/workers.yml --prometheus-base-p
+           ├─30709 /home/zentral/app/venv/bin/python server/manage.py runworkers --prometheus-sd-file /home/zentral/conf/prometheus_sd/workers.yml --prometheus-base-p
+           ├─30710 /home/zentral/app/venv/bin/python server/manage.py runworkers --prometheus-sd-file /home/zentral/conf/prometheus_sd/workers.yml --prometheus-base-p
+           ├─30711 /home/zentral/app/venv/bin/python server/manage.py runworkers --prometheus-sd-file /home/zentral/conf/prometheus_sd/workers.yml --prometheus-base-p
+           └─30712 /home/zentral/app/venv/bin/python server/manage.py runworkers --prometheus-sd-file /home/zentral/conf/prometheus_sd/workers.yml --prometheus-base-p
+
+Jul 04 03:43:31 zentral.example.com python[30691]: 2018-07-04 03:43:31,157 PID30707 workers INFO inventory worker dummy - resuming
+Jul 04 03:43:31 zentral.example.com python[30691]: 2018-07-04 03:43:31,227 PID30707 workers INFO inventory worker dummy - sleep 30 seconds
+Jul 04 03:44:01 zentral.example.com python[30691]: 2018-07-04 03:44:01,256 PID30707 workers INFO inventory worker dummy - resuming
+Jul 04 03:44:01 zentral.example.com python[30691]: 2018-07-04 03:44:01,317 PID30707 workers INFO inventory worker dummy - sleep 30 seconds
+
 ```
