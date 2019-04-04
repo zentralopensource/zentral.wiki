@@ -25,7 +25,7 @@ The interaction with `gcloud` may vary a little depending your Google Cloud Deve
 
 5. 5. Read the  overview of **Zentral all in one** build in CLI tools. These are available in `/home/zentral/app/utils/` once you connect via ssh to the running instance on Google Cloud.
 
-*Note: Please keep in mind this tutorial is a starting point, a full walk thru all options in Google Cloud is obviously out scope.*
+*Note: Please keep in mind this tutorial is only a starting point. A full documentation of all the possible deployment options in Google Cloud is out of scope.*
 
 ## Requirements:
 
@@ -101,17 +101,27 @@ gcloud compute images create zentral-all-in-one \
 **Setup Firewall rules**
 
 1. Open HTTP/HTTPS ports in Firewall, use the following command
-`gcloud compute firewall-rules create default-http-https  --description "Incoming http and https allowed." --allow tcp:80,tcp:443`
+```
+gcloud compute firewall-rules create default-http-https \
+       --description "Incoming http and https allowed." \
+       --allow tcp:80,tcp:443
+```
 
 2. Verify open ports in Firewall, use the following command
+
 `gcloud compute firewall-rules list`
 
 **Start your Instance**
 
 1. Start the instance, make sure you provide names matching your project
-`gcloud compute instances create zentral-demo --image-project=YOUR_PROJECT_NAME --image=zentral-all-in-one`
 
-2. You'll likely need to pick a zone, ensure you use the same zone as your Project.
+```
+gcloud compute instances create zentral-demo \
+       --image-project=YOUR_PROJECT_NAME \
+       --image=zentral-all-in-one
+```
+
+2. You will likely have to pick a zone. For ease of use, pick your google cloud project default one.
 
 3. The creation and boot process may take a few minutes (average 2-3min).
 
@@ -119,19 +129,23 @@ gcloud compute images create zentral-all-in-one \
 
 **Connect to your instance**
 
-1. SSH login to your instance, use the following command
-	`gcloud compute ssh ubuntu@zentral-demo`   
+SSH login to your instance, use the following command
 
-2. You'll likely need to pick a zone (again), ensure you use the same zone as before
+`gcloud compute ssh zentral-demo`   
 
 **Setup Let's Encrypt TLS certs for your instance**
 
 1. Make sure you've set IP address in your public DNS, create an *A record* to create a FQDN like *zentral.example.com* 
 
 2. Run the  `setup.py` script, provide FQDN for the server, username and email for the login. 
-`sudo /home/zentral/app/utils/setup.py`
+```
+sudo /home/zentral/app/utils/setup.py \
+     zentral.example.com \
+     username \
+     email@example.com
+```
 
-3. The `setup.py` script will generate a TLS certificate from Let's Encrypt and provide a https link at the end to initally set (reset) the password for the superuser to login.
+3. The `setup.py` script will get a TLS certificate from Let's Encrypt, and provide a link at the end to set the password for the superuser.
 
 4. Tips to troubleshoot, just in case things have gone wrong somewhere: 
   - Check ports 80/443 opened inbound in your AWS Security Group 
@@ -142,15 +156,16 @@ gcloud compute images create zentral-all-in-one \
 
 **Open Zentral in your Browser**
 
-1. Start your favourite browser and navigate to your FQDN (i.e. zentral.example.org) 
+1. Open the password reset link that is displayed at the end of the `setup.py` run.
 
-2. The access is possible for the user created 
+2. pick a password. confirm it.
 
-3. Congratulations, you should see the Zentral web interface now
+3. login, with the username used as argument of the `setup.py` command, and the newly picked password.
 
-
+4. Congratulations, you should see the Zentral web interface now
 
 ### gcloud session examples
+
 As a additional reference, here's a sequence of commands in Terminal with feedback 
 
 
