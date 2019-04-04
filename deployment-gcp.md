@@ -89,7 +89,12 @@ Please enter your numeric choice:
 **Copy the image to your Project**
 
 1. Start to copy the public image to your Account/Project, use the following command
-`gcloud compute images create zentral-all-in-one  --source-uri gs://zentralopensource/zentral-all-in-one.tar.gz`
+
+```
+gcloud compute images create zentral-all-in-one \
+       --source-image zentral-all-in-one \
+       --source-image-project zentral-open-source
+```
 
 2. The copy process may take a few minutes (average 3-5min)
 
