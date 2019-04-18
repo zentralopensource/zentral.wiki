@@ -46,7 +46,6 @@ To add or change `zentral` configuration you need to ssh into your instance, cha
 
 - `base.json` - edit here for the main configuration like adding actions, integrations, etc. 
 - `contacts.json` edit here for contacts of admins, admin-groups to notify via email, SMS
-- `zentral.htpasswd` edit here for change the password htaccess protected Zentral web interface, Kibana, Prometheus
 
 
 The Zentral configuration options are used to enable integration with 3rd party tools. A simple addition to the `base.json` configuration file will enable actions/notifications. This will enable custom actions for Probes to trigger notifications to Slack, add cards to a Trello board, create a ticket in Zendesk, etc.
