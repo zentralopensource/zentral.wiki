@@ -12,9 +12,6 @@
 * [Docker](Docker-deployment)
 * [Amazon Web Services](deployment-aws)
 * [Google Cloud Platform](deployment-gcp)
-* [Vagrant](deployment-vagrant)
-* [VMWare OVA](deployment-vmware)
-
 
 ### Contrib apps
 * [Monolith](monolith-reference)
