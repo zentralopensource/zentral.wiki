@@ -10,8 +10,8 @@
 ### Deployment
 * [Overview](Deployment-overview)
 * [Docker](Docker-deployment)
-* [Amazon Web Services](deployment-aws)
-* [Google Cloud Platform](deployment-gcp)
+* [Amazon Web Services](AWS-deployment)
+* [Google Cloud Platform](Google-Cloud-deployment)
 
 ### Contrib apps
 * [Monolith](monolith-reference)
