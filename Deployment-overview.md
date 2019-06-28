@@ -3,7 +3,7 @@
 To help you evaluate Zentral, or kick-start your first production setup, we maintain 2 kinds of deployment:
 
 * [Docker with docker-compose](Docker-deployment) for local and simple deployments. We used it also internally for the Zentral development.
-* `Zentral all in one` images on AWS and Google Cloud, which are great for testing Zentral with a small fleet of real machines.
+* [`Zentral all in one` images on AWS](AWS-deployment) and [Google Cloud](Google-Cloud-deployment), which are great for testing Zentral with a small fleet of real machines.
 
 ## Support
 
