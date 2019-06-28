@@ -9,7 +9,7 @@
 
 ### Deployment
 * [Overview](deployment-overview)
-* [Docker](deployment-docker)
+* [Docker](Docker-deployment)
 * [Amazon Web Services](deployment-aws)
 * [Google Cloud Platform](deployment-gcp)
 * [Vagrant](deployment-vagrant)
