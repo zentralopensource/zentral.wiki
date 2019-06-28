@@ -1,13 +1,9 @@
-# Zentral - Amazon AWS 
-
-The Amazon AWS based setup is quick way to start Zentral.
-
 ## Intro
 This document will help you to start [Zentral](https://github.com/zentralopensource) on **Amazon AWS**. 
 
 For setup we use Amazon AWS web interface to launch a EC2 instance from a pre-build AMI.
 
-*Note: We also provide a guide for a Google Cloud based setup - please look [here](deployment-gcp).*
+*Note: We also provide a guide for a Google Cloud based setup - please look [here](Google-Cloud-deployment).*
 
 ## Overview
 
