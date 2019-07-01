@@ -3,7 +3,7 @@
 # Zentral
 
 ## Quickstart
-You're impatient? You want to try it now before reading the docs? Check [Docker](deployment-docker) for the quickest path to get you started.
+You're impatient? You want to try it now before reading the docs? Check [Docker](https://github.com/zentralopensource/zentral/wiki/Docker-deployment) for the quickest path to get you started.
 
 ## What is Zentral?
 [Zentral](https://github.com/zentralopensource/zentral) is a open source Framework and server solution to gather, process, and monitor system events and link them to an inventory.
@@ -113,16 +113,11 @@ Latest code restructure enables us to run `osquery`,`santa` and `inventory` as D
 ## Status
 
 Zentral is currently under development, and code is ready for contribution. 
-Inventory can be taken from a JamfPro (JAMF CasperSuite) via API, clients using Munki for based macOS management will ship inventory data directly from munki (we provide a enrollment package for Munki), alternatively we support Sal as an inventory source for clients using Munki. We support Watchman Monitoring as inventory source as well.
-Current notifications are Slack, email, ticketing systems (Zendesk, FreshDesk, GitHub), push notifications and JSS API calls. We recently added FileWave as inventory and considering further notifications and sources for inventory.
-Visualization is Kibana5 and Prometheus, the provided Zentral deployment as well as AWS / Google Cloud based images will run both tools along with Zentral.
+Inventory can be taken from a JamfPro via API, clients using Munki for based macOS management will ship inventory data directly from munki (we provide a enrollment package for Munki), alternatively we support Sal as an inventory source for clients using Munki. We support Watchman Monitoring as inventory source as well.
+Current notifications are Slack, email, ticketing systems (Zendesk, FreshDesk, GitHub), push notifications and JSS API calls. We've added FileWave as inventory and considering further notifications and sources for inventory.
+Visualization is in Kibana7.x and Prometheus, the provided Zentral deployment as well as AWS / Google Cloud based images will run both tools along with Zentral.
 
-Zentral is currently used stable in production in a medium sized environment with about 1000 mac clients and 45 linux servers.
-
-*Note:*
-We currently run a series of "Introduction to Zentral" workshops at local Mac Admin Meetups over Europe, next date is Jan 20 2017 in Helsinki. 
-
-We will next present Zentral at the [macad.uk conference](http://www.macad.uk/speakers/) in Feb 2017 in London.
+Zentral is currently used stable in production in a medium sized environment with about 1000 mac clients and 45 linux servers. 
 
 ## When does Zentral fit?
 
