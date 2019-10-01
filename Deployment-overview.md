@@ -2,8 +2,8 @@
 
 To help you evaluate Zentral, or kick-start your first production setup, we maintain 2 kinds of deployment:
 
-* [Docker with docker-compose](Docker-deployment) for local and simple deployments. We used it also internally for the Zentral development.
-* [`Zentral all in one` images on AWS](AWS-deployment) and [Google Cloud](Google-Cloud-deployment), which are great for testing Zentral with a small fleet of real machines.
+* [Docker with docker-compose](Docker-deployment) for local and simple deployments. We use it also internally for the Zentral development.
+* `Zentral all in one` images on [AWS](AWS-deployment) and [Google Cloud](Google-Cloud-deployment), which are great for testing Zentral with a small fleet of real machines.
 
 ## Support
 
@@ -13,4 +13,4 @@ We also have different plans for custom support. Contact us via email, [Twitter]
 
 ## SaaS / Managed
 
-We build and support SaaS Zentral setups for business customers. Details are available on request.
+We build and support SaaS Zentral setups for business customers. Details are available on request.:q

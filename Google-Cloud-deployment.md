@@ -3,67 +3,39 @@
 The Google Cloud based setup is quick way to start Zentral.
 
 ## Intro
+
 This document will help you to start [Zentral](https://github.com/zentralopensource) on **Google Cloud**. 
 
-For setup we use the `gcloud` command line tool, the tool is installed as part of the the Google Cloud SDK. The Google Cloud SDK is available [here](https://cloud.google.com/sdk/)
+For the setup, we use the `gcloud` command line tool. This tool is installed as part of the the Google Cloud SDK. The Google Cloud SDK is available [here](https://cloud.google.com/sdk/).
 
-*Note: We also provide a guide for Amazon AWS, please look [here](deployment-aws).*
+*Note: We also provide a guide for Amazon AWS, please look [here](AWS-deployment).*
 
 ## Overview
 
-This is a guide to run a fully working [Zentral](https://github.com/zentralopensource/zentral) on Google Cloud. 
-We show how to create a instance of Zentral based on our publicly available **Zentral all in one** pre-build image. The pre-build image is build with Packer, Ansible is used as provisioner. 
+This is a guide to run a fully functional [Zentral](https://github.com/zentralopensource/zentral) on Google Cloud. 
+We will show you how to create a instance of Zentral based on our publicly available **Zentral all in one** pre-build image. 
 
-1. It's useful to have the Google Cloud documentation at hand, please start to look into the [Quickstarts](https://cloud.google.com/sdk/docs/quickstarts) and know about the `gcloud` CLI [Reference](https://cloud.google.com/sdk/gcloud/reference/).
+1. It's useful to have the Google Cloud documentation at hand, please start to look into the [Quickstarts](https://cloud.google.com/sdk/docs/quickstarts) and learn about the `gcloud` CLI [Reference](https://cloud.google.com/sdk/gcloud/reference/).
 
 2. Read the requirements - you need to setup a Project, enable the Google Compute Engine API in the Google Cloud Web Console, use the `gcloud` CLI tool installed with the Google Cloud SDK. 
 
-3. Read the intersection on configuration files in Zentral. Details are important, we strongly recommend to change the default htaccess protection in `zentral.htpasswd` file, and you may want to enable integrations for 3rd party services in the `base.json` file.
-
-4. We provide a sequence of commands from *init* to *instances create*. 
-The interaction with `gcloud` may vary a little depending your Google Cloud Developer account setup.
-
-5. 5. Read the  overview of **Zentral all in one** build in CLI tools. These are available in `/home/zentral/app/utils/` once you connect via ssh to the running instance on Google Cloud.
+4. The `gcloud` commands may vary a little, depending your Google Cloud account setup.
 
 *Note: Please keep in mind this tutorial is only a starting point. A full documentation of all the possible deployment options in Google Cloud is out of scope.*
 
-## Requirements:
+## Requirements
 
-You need to have the following already in place to start deployment of **Zentral all in one**  on Google Cloud. 
+This is what you need to be able to use this guide:
 
-- Active Google Cloud account (start here: <https://cloud.google.com>)
-- Google Cloud SDK installed, with `gcloud` Tool available in Terminal (start here: <https://cloud.google.com/sdk/>) 
-- An active Project i.e. "zentral-demo" created in developers console (start here: <https://console.developers.google.com/project>)
-- Activated the **Google Compute Engine API** for your Project (<https://console.developers.google.com/apis/api/compute_component/>)
-- gcloud assigned external IP address must be set in your DNS (so Let's Encrypt will work)
-
-
-*Note: Google Cloud provides great a 60 days demo with credit included - this is a great option to start exploring Zentral as well as Google Cloud services*
-
-## Edit configuration
-
-To add or change `zentral` configuration you need to ssh into your instance, change into the directory with `cd /home/zentral/conf`. You may edit the following files here:
-
-- `base.json` - edit here for the main configuration like adding actions, integrations, etc. 
-- `contacts.json` edit here for contacts of admins, admin-groups to notify via email, SMS
-
-
-The Zentral configuration options are used to enable integration with 3rd party tools. A simple addition to the `base.json` configuration file will enable actions/notifications. This will enable custom actions for Probes to trigger notifications to Slack, add cards to a Trello board, create a ticket in Zendesk, etc.
-Providing URL and tokens in the `base.json` configuration file is required to connect the *Zentral Inventory worker* via REST API and fetch inventory data and/or change group membership in JAMF Pro, Watchman Monitoring, and Sal.
+- an active Google Cloud account (start here: <https://cloud.google.com>). Google Cloud provides a 60 days demo, with some credits included.
+- the Google Cloud SDK, with the `gcloud` tool available in the terminal (start here: <https://cloud.google.com/sdk/>) 
+- an active Google Cloud project (will be called 'zentral-demo' in this guide), created in the Google Cloud console (start here: <https://console.developers.google.com/project>)
+- the **Google Compute Engine API** must be enabled for your project (<https://console.developers.google.com/apis/api/compute_component/>)
+- You need to be able to update your DNS records, to automatically get a valid TLS certificate via Let's Encrypt. If that is not the case, there is the possibility to get a self signed certificate.
 
 ## Google Cloud / gcloud setup
 
-We prefer the `gcloud` CLI setup and provide examples in this document.
-Of course Google Cloud setup is also possible in Google Cloud Console GUI, with exeption that you mus upload **Zentral all in one** pre-build image using provided `gcloud` command. We have example screenshots for Google Cloud setup [here](images/gcp), you can follow them along this document. 
-
-### Google Cloud Console
-
-Prepare a Project in Google Cloud Console
-
-1. Log into the Google Developer Console and create/select a project.
-2. Under the Dashboard section, click Enable API.
-3. For Google Compute Engine API section, click Enable API.
-
+In this guide, we use the `gcloud` command. This is only really mandatory for the image import (or use) in your project. The rest could be also done with the Google Cloud console.
 
 ### gcloud - command line tool in Terminal
 
@@ -71,6 +43,8 @@ Prepare a Project in Google Cloud Console
 **Project Init**
 1. Start your setup with `gcloud init` 
 2. You need to log into your Google user account:
+
+
 ```bash
 # On very first run you'll see this
 To continue, you must log in. Would you like to log in (Y/n)? Y
@@ -100,7 +74,8 @@ gcloud compute images create zentral-all-in-one \
 **Setup Firewall rules**
 
 1. Open HTTP/HTTPS ports in Firewall, use the following command
-```
+
+    ```
 gcloud compute firewall-rules create default-http-https \
        --description "Incoming http and https allowed." \
        --allow tcp:80,tcp:443
@@ -108,13 +83,14 @@ gcloud compute firewall-rules create default-http-https \
 
 2. Verify open ports in Firewall, use the following command
 
-`gcloud compute firewall-rules list`
+    ```
+gcloud compute firewall-rules list`
 
 **Start your Instance**
 
 1. Start the instance, make sure you provide names matching your project
 
-```
+    ```
 gcloud compute instances create zentral-demo \
        --image-project=YOUR_PROJECT_NAME \
        --image=zentral-all-in-one
@@ -130,14 +106,17 @@ gcloud compute instances create zentral-demo \
 
 SSH login to your instance, use the following command
 
-`gcloud compute ssh zentral-demo`   
+```
+gcloud compute ssh zentral-demo
+```   
 
 **Setup Let's Encrypt TLS certs for your instance**
 
 1. Make sure you've set IP address in your public DNS, create an *A record* to create a FQDN like *zentral.example.com* 
 
-2. Run the  `setup.py` script, provide FQDN for the server, username and email for the login. 
-```
+2. Run the  `setup.py` script, provide FQDN for the server, username and email for the login.
+ 
+    ```
 sudo /home/zentral/app/utils/setup.py \
      zentral.example.com \
      username \
@@ -157,11 +136,11 @@ sudo /home/zentral/app/utils/setup.py \
 
 1. Open the password reset link that is displayed at the end of the `setup.py` run.
 
-2. pick a password. confirm it.
+2. Pick a password. Confirm it.
 
-3. login, with the username used as argument of the `setup.py` command, and the newly picked password.
+3. Log in, with the username used as argument of the `setup.py` command, and the newly picked password.
 
-4. Congratulations, you should see the Zentral web interface now
+4. Congratulations! You should see the Zentral web interface now
 
 ### gcloud session examples
 
@@ -319,187 +298,4 @@ Updating project ssh metadata...done.
 Warning: Permanently added 'compute.235295947160261467' (ECDSA) to the list of known hosts.
 ```
 
-## Zentral - Setup TLS Certificate / User login
-
-We use Let's encrypt to generate and renew TLS/SSL certificate for Zentral.
-The Zentral build-in `setup.py` tool is also required to create the superuser to login to the Zentral web interface.
-
-```
-sudo /home/zentral/app/utils/setup.py 
-usage: setup.py [-h] [--self-signed-cert] [--local-email-delivery]
-                fqdn username email
-setup.py: the following arguments are required: fqdn, username, email
-```
-
-**Setup TLS/SSL with Let's Encrypt example **
-
-```bash
-# launch setup.py script, provide your server FQDN and username and email
-# finally there will be a password reset link for the created user
-
-ubuntu@zentral-demo:~$ sudo /home/zentral/app/utils/setup.py zentral.example.org henry henry@example.org
-Generating a 2048 bit RSA private key
-..........................................................................+++
-.........................+++
-writing new private key to '/tmp/zentral.example.org/ssl/key.key'
------
-
-IMPORTANT NOTES:
- - If you lose your account credentials, you can recover through
-   e-mails sent to henry@example.org.
- - Congratulations! Your certificate and chain have been saved at
-   /etc/letsencrypt/live/zentral.example.org/fullchain.pem. Your cert
-   will expire on 2017-03-31. To obtain a new version of the
-   certificate in the future, simply run Let's Encrypt again.
- - Your account credentials have been saved in your Let's Encrypt
-   configuration directory at /etc/letsencrypt. You should make a
-   secure backup of this folder now. This configuration directory will
-   also contain certificates and private keys obtained by Let's
-   Encrypt so making regular backups of this folder is ideal.
- - If you like Let's Encrypt, please consider supporting our work by:
-
-   Donating to ISRG / Let's Encrypt:   https://letsencrypt.org/donate
-   Donating to EFF:                    https://eff.org/donate-le
-
-Generate new dhparam ...
-Generating DSA parameters, 4096 bit long prime
-................+++++++++++++++++++++++++++++++++++++++++++++++++++*
-..+........+...+............+....+....+......+..........+.+......+...+................+...........+...........+...+...........+........+......+........+.........+...........+.........+...+........+...........+...........+....+...+...+.......................+...........+.............+.....+.+....+.+.......+.....+...........+.....+........+........+.....................+++++++++++++++++++++++++++++++++++++++++++++++++++*
-New dhparam generated
-Superuser henry henry@example.org created
-Password reset: https://zentral.example.org/accounts/reset/MQ/6ib-6b0343a229ec67de2264/
-```
-
-## Zentral - build in CLI tools
-
-Here are useful tools and commands to verify Zentral is running, start a code upgrade directly downloaded from Zentral GitHub repo, restart after a `base.json` configuration change.
-
-
-For a complete restart of `zentral` :
-
-```bash
-sudo /home/zentral/app/utils/reload_restart.sh 
-```
-
-Zentral code update pulled from github :
-
-```bash
-sudo /home/zentral/app/utils/deploy.py
-
-
-### example run ###
-ubuntu@ip:~$ sudo /home/zentral/app/utils/deploy.py 
-Already on 'master'
-Your branch is up-to-date with 'origin/master'.
-remote: Counting objects: 15, done.
-remote: Compressing objects: 100% (15/15), done.
-remote: Total 15 (delta 1), reused 0 (delta 0), pack-reused 0
-Unpacking objects: 100% (15/15), done.
-From https://github.com/zentralopensource/zentral
- * branch            master     -> FETCH_HEAD
-   dece953..77facef  master     -> origin/master
-Updating dece953..77facef
-Fast-forward
- server/templates/inventory/archive_machine.html                          | 32 ++++++++++++++++++++++++++++++++
- server/templates/inventory/machine_detail.html                           |  1 +
- zentral/contrib/inventory/migrations/0009_machinesnapshot_archived_at.py | 20 ++++++++++++++++++++
- zentral/contrib/inventory/models.py                                      | 16 +++++++++++++---
- zentral/contrib/inventory/urls.py                                        |  1 +
- zentral/contrib/inventory/views.py                                       | 22 ++++++++++++++++++++--
- 6 files changed, 87 insertions(+), 5 deletions(-)
- create mode 100644 server/templates/inventory/archive_machine.html
- create mode 100644 zentral/contrib/inventory/migrations/0009_machinesnapshot_archived_at.py
-/home/zentral/app/releases/2016.09.29-14.17.41-master-77face
-...
-Operations to perform:
-  Apply all migrations: contenttypes, inventory, munki, osquery, probes, sessions
-Running migrations:
-  Applying inventory.0009_machinesnapshot_archived_at... OK
-```
-
-## Migration issues 
-In case you run into an migration error using above `deploy.py` tool, please manually try to run this command first 
-```
-sudo ZENTRAL_CONF_DIR=/home/zentral/conf /home/zentral/app/venv/bin/python /home/zentral/app/repository/server/manage.py import_mac_assignments
-```
-then the re-run the `sudo /home/zentral/app/utils/deploy.py` tool once more again.
-
-Here's an example: 
-
-```
-### example run ###
-sudo ZENTRAL_CONF_DIR=/home/zentral/conf /home/zentral/app/venv/bin/python /home/zentral/app/repository/server/manage.py import_mac_assignments
-Import https://standards.ieee.org/develop/regauth/oui/oui.csv
-100%|██████| 25091/25091 [01:22<00:00, 304.65it/s]
-Import https://standards.ieee.org/develop/regauth/oui28/mam.csv
-100%|██████| 2115/2115 [00:07<00:00, 283.53it/s]
-Import https://standards.ieee.org/develop/regauth/oui36/oui36.csv
-100%|██████| 2737/2737 [00:09<00:00, 289.02it/s  
-```
-
-
-
-## Zentral - performance check
-
-You can quickly see status for Zentral apps and workers:
-
-```bash
-sudo systemctl status zentral_web_app
-sudo systemctl status zentral_workers
-```
-
-Here's an example: 
-
-```
-### example run ###
-
-sudo systemctl status zentral_web_app
-● zentral_web_app.service - Zentral Web App
-   Loaded: loaded (/etc/systemd/system/zentral_web_app.service; enabled; vendor preset: enabled)
-   Active: active (running) since Wed 2018-07-04 03:08:40 UTC; 36min ago
-  Process: 30684 ExecReload=/bin/kill -HUP $MAINPID (code=exited, status=0/SUCCESS)
- Main PID: 1281 (gunicorn)
-    Tasks: 5
-   Memory: 216.5M
-      CPU: 12.426s
-   CGroup: /system.slice/zentral_web_app.service
-           ├─ 1281 /home/zentral/app/venv/bin/python3.5 /home/zentral/app/venv/bin/gunicorn --chdir /home/zentral/app/releases/current/server -b 0.0.0.0:8000 -w 4 --a
-           ├─30688 /home/zentral/app/venv/bin/python3.5 /home/zentral/app/venv/bin/gunicorn --chdir /home/zentral/app/releases/current/server -b 0.0.0.0:8000 -w 4 --a
-           ├─30690 /home/zentral/app/venv/bin/python3.5 /home/zentral/app/venv/bin/gunicorn --chdir /home/zentral/app/releases/current/server -b 0.0.0.0:8000 -w 4 --a
-           ├─30692 /home/zentral/app/venv/bin/python3.5 /home/zentral/app/venv/bin/gunicorn --chdir /home/zentral/app/releases/current/server -b 0.0.0.0:8000 -w 4 --a
-           └─30693 /home/zentral/app/venv/bin/python3.5 /home/zentral/app/venv/bin/gunicorn --chdir /home/zentral/app/releases/current/server -b 0.0.0.0:8000 -w 4 --a
-
-Jul 04 03:38:39 zentral.example.com gunicorn[1281]: 2018-07-04 03:38:39,574 PID30688 base_extras INFO App zentral.contrib.nagios w/o main menu config
-Jul 04 03:38:39 zentral.example.com gunicorn[1281]: 2018-07-04 03:38:39,588 PID30688 base_extras INFO App zentral.core.probes w/o setup menu config
-Jul 04 03:38:39 zentral.example.com gunicorn[1281]: 2018-07-04 03:38:39,589 PID30688 base_extras INFO App zentral.contrib.inventory w/o setup menu config
-Jul 04 03:38:49 zentral.example.com gunicorn[1281]: 2018-07-04 03:38:49,827 PID30690 base_extras INFO App zentral.contrib.munki w/o main menu config
-Jul 04 03:38:49 zentral.example.com gunicorn[1281]: 2018-07-04 03:38:49,831 PID30690 base_extras INFO App zentral.contrib.santa w/o main menu config
-Jul 04 03:38:49 zentral.example.com gunicorn[1281]: 2018-07-04 03:38:49,831 PID30690 base_extras INFO App zentral.contrib.jamf w/o main menu config
-Jul 04 03:38:49 zentral.example.com gunicorn[1281]: 2018-07-04 03:38:49,836 PID30690 base_extras INFO App zentral.contrib.osquery w/o main menu config
-Jul 04 03:38:49 zentral.example.com gunicorn[1281]: 2018-07-04 03:38:49,836 PID30690 base_extras INFO App zentral.contrib.nagios w/o main menu config
-Jul 04 03:38:49 zentral.example.com gunicorn[1281]: 2018-07-04 03:38:49,850 PID30690 base_extras INFO App zentral.core.probes w/o setup menu config
-Jul 04 03:38:49 zentral.example.com gunicorn[1281]: 2018-07-04 03:38:49,851 PID30690 base_extras INFO App zentral.contrib.inventory w/o setup menu config
-
-udo systemctl status zentral_workers
-● zentral_workers.service - Zentral Workers
-   Loaded: loaded (/etc/systemd/system/zentral_workers.service; enabled; vendor preset: enabled)
-   Active: active (running) since Wed 2018-07-04 03:35:58 UTC; 9min ago
- Main PID: 30691 (python)
-    Tasks: 13
-   Memory: 106.8M
-      CPU: 3.170s
-   CGroup: /system.slice/zentral_workers.service
-           ├─30691 /home/zentral/app/venv/bin/python server/manage.py runworkers --prometheus-sd-file /home/zentral/conf/prometheus_sd/workers.yml --prometheus-base-p
-           ├─30707 /home/zentral/app/venv/bin/python server/manage.py runworkers --prometheus-sd-file /home/zentral/conf/prometheus_sd/workers.yml --prometheus-base-p
-           ├─30708 /home/zentral/app/venv/bin/python server/manage.py runworkers --prometheus-sd-file /home/zentral/conf/prometheus_sd/workers.yml --prometheus-base-p
-           ├─30709 /home/zentral/app/venv/bin/python server/manage.py runworkers --prometheus-sd-file /home/zentral/conf/prometheus_sd/workers.yml --prometheus-base-p
-           ├─30710 /home/zentral/app/venv/bin/python server/manage.py runworkers --prometheus-sd-file /home/zentral/conf/prometheus_sd/workers.yml --prometheus-base-p
-           ├─30711 /home/zentral/app/venv/bin/python server/manage.py runworkers --prometheus-sd-file /home/zentral/conf/prometheus_sd/workers.yml --prometheus-base-p
-           └─30712 /home/zentral/app/venv/bin/python server/manage.py runworkers --prometheus-sd-file /home/zentral/conf/prometheus_sd/workers.yml --prometheus-base-p
-
-Jul 04 03:43:31 zentral.example.com python[30691]: 2018-07-04 03:43:31,157 PID30707 workers INFO inventory worker dummy - resuming
-Jul 04 03:43:31 zentral.example.com python[30691]: 2018-07-04 03:43:31,227 PID30707 workers INFO inventory worker dummy - sleep 30 seconds
-Jul 04 03:44:01 zentral.example.com python[30691]: 2018-07-04 03:44:01,256 PID30707 workers INFO inventory worker dummy - resuming
-Jul 04 03:44:01 zentral.example.com python[30691]: 2018-07-04 03:44:01,317 PID30707 workers INFO inventory worker dummy - sleep 30 seconds
-
-```
+Once logged in, you can use a [command line tool to setup your instance](ZAIO-setup). Because this last step is the same for a AWS deployment, we have kept it on a separate wiki page.
