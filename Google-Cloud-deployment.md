@@ -1,301 +1,117 @@
-# Zentral - Google Cloud Services
-
-The Google Cloud based setup is quick way to start Zentral.
-
 ## Intro
 
-This document will help you to start [Zentral](https://github.com/zentralopensource) on **Google Cloud**. 
+This is a guide to run a fully functional [Zentral](https://github.com/zentralopensource/zentral) instance on **Google Cloud Platform**. 
+We will be using the **Zentral all in one** pre-build image.
 
-For the setup, we use the `gcloud` command line tool. This tool is installed as part of the the Google Cloud SDK. The Google Cloud SDK is available [here](https://cloud.google.com/sdk/).
+*Note: We also provide a guide for an AWS based setup - please look [here](AWS-deployment).*
 
-*Note: We also provide a guide for Amazon AWS, please look [here](AWS-deployment).*
+To follow this tutorial, you will need an admin access to the Google Cloud Platform console ([Getting started](https://cloud.google.com/gcp/getting-started/))
 
-## Overview
+*Note: This tutorial is only a first step toward a production deployment on Google Cloud.*
 
-This is a guide to run a fully functional [Zentral](https://github.com/zentralopensource/zentral) on Google Cloud. 
-We will show you how to create a instance of Zentral based on our publicly available **Zentral all in one** pre-build image. 
+## Google Cloud Platform setup
 
-1. It's useful to have the Google Cloud documentation at hand, please start to look into the [Quickstarts](https://cloud.google.com/sdk/docs/quickstarts) and learn about the `gcloud` CLI [Reference](https://cloud.google.com/sdk/gcloud/reference/).
+You will need to pick a **project**, and think about a **region** where you want to store the image, and start the instance. For the rest of this tutorial, it will be `My First Project` and `europe-west-3`.
 
-2. Read the requirements - you need to setup a Project, enable the Google Compute Engine API in the Google Cloud Web Console, use the `gcloud` CLI tool installed with the Google Cloud SDK. 
+### Import the image in your project
 
-4. The `gcloud` commands may vary a little, depending your Google Cloud account setup.
+Open the [Create an image](https://console.cloud.google.com/compute/imagesAdd) form.
 
-*Note: Please keep in mind this tutorial is only a starting point. A full documentation of all the possible deployment options in Google Cloud is out of scope.*
+In the **Name** field, specify a unique name for the image. We will use `zentral-all-in-one`.
 
-## Requirements
+Click the **Source** menu and select _Cloud Storage file_.
 
-This is what you need to be able to use this guide:
-
-- an active Google Cloud account (start here: <https://cloud.google.com>). Google Cloud provides a 60 days demo, with some credits included.
-- the Google Cloud SDK, with the `gcloud` tool available in the terminal (start here: <https://cloud.google.com/sdk/>) 
-- an active Google Cloud project (will be called 'zentral-demo' in this guide), created in the Google Cloud console (start here: <https://console.developers.google.com/project>)
-- the **Google Compute Engine API** must be enabled for your project (<https://console.developers.google.com/apis/api/compute_component/>)
-- You need to be able to update your DNS records, to automatically get a valid TLS certificate via Let's Encrypt. If that is not the case, there is the possibility to get a self signed certificate.
-
-## Google Cloud / gcloud setup
-
-In this guide, we use the `gcloud` command. This is only really mandatory for the image import (or use) in your project. The rest could be also done with the Google Cloud console.
-
-### gcloud - command line tool in Terminal
-
-
-**Project Init**
-1. Start your setup with `gcloud init` 
-2. You need to log into your Google user account:
-
-
-```bash
-# On very first run you'll see this
-To continue, you must log in. Would you like to log in (Y/n)? Y
-
-# On sequential run, you may see other options here
-Welcome! This command will take you through the configuration of gcloud.
-Settings from your current configuration [zentral-demo] are:
-...
-Pick configuration to use:
- [1] Re-initialize this configuration [zentral-demo] with new settings 
- [2] Create a new configuration
-Please enter your numeric choice:
-```
-
-**Copy the image to your Project**
-
-1. Start to copy the public image to your Account/Project, use the following command
+Enter the path to the public _Zentral all in one_ image file:
 
 ```
-gcloud compute images create zentral-all-in-one \
-       --source-image zentral-all-in-one \
-       --source-image-project zentral-open-source
+zentralopensource/zentral_all_in_one.json
 ```
 
-2. The copy process may take a few minutes (average 3-5min)
+Pick a location.
 
-**Setup Firewall rules**
+![Create image form example](images/google_cloud_create_zaio_image.png)
 
-1. Open HTTP/HTTPS ports in Firewall, use the following command
+Click on the **Create** button to import the image. The process can take several minutes. The image is now included on the [Images page](https://console.cloud.google.com/compute/images).
 
-    ```
-gcloud compute firewall-rules create default-http-https \
-       --description "Incoming http and https allowed." \
-       --allow tcp:80,tcp:443
-```
+### Setup the firewall rules
 
-2. Verify open ports in Firewall, use the following command
+*Note: We will be working with the default VPC. This is not recommended for production.*
 
-    ```
-gcloud compute firewall-rules list`
-
-**Start your Instance**
-
-1. Start the instance, make sure you provide names matching your project
-
-    ```
-gcloud compute instances create zentral-demo \
-       --image-project=YOUR_PROJECT_NAME \
-       --image=zentral-all-in-one
-```
-
-2. You will likely have to pick a zone. For ease of use, pick your google cloud project default one.
-
-3. The creation and boot process may take a few minutes (average 2-3min).
-
-4. Note the external IP address for your instance, you'll need this for DNS/FQDN setup.
-
-**Connect to your instance**
-
-SSH login to your instance, use the following command
-
-```
-gcloud compute ssh zentral-demo
-```   
-
-**Setup Let's Encrypt TLS certs for your instance**
-
-1. Make sure you've set IP address in your public DNS, create an *A record* to create a FQDN like *zentral.example.com* 
-
-2. Run the  `setup.py` script, provide FQDN for the server, username and email for the login.
+At the minimum, for this tutorial, we will need access to the 22, 80, and 443 ports. If you want to test the filebeat / logstash log shipping, you will also need access to the 5044 port.
  
-    ```
-sudo /home/zentral/app/utils/setup.py \
-     zentral.example.com \
-     username \
-     email@example.com
-```
+The default rules on the default network should be enough. You will need to add a rule to open the 5044 port. You can skip this section if you do not intend to test filebeat / logstash.
 
-3. The `setup.py` script will get a TLS certificate from Let's Encrypt, and provide a link at the end to set the password for the superuser.
+Review the [existing firewall rules](https://console.cloud.google.com/networking/firewalls/list), and [add a new firewall rule](https://console.cloud.google.com/networking/firewalls/add) if necessary.
 
-4. Tips to troubleshoot, just in case things have gone wrong somewhere: 
-  - Check ports 80/443 opened inbound in your AWS Security Group 
-  - You can resolve the FQDN / external IP
-  - Check you provide the right FQDN as parameter for `setup.py`, crated a superuser and have used `sudo` privileges
-  - In case you ran the command multiple times with different parameters for FQDN, check for conflicting Nginx conf files in `/etc/nginx/conf.d/`
+In the **Name** field, specify a unique name for your rule. We will use `default-allow-logstash`.
 
+Make sure that you attach the rule to the correct network (`default` per default).
 
-**Open Zentral in your Browser**
+Click the **Targets** menu and select _Specified target tags_
 
-1. Open the password reset link that is displayed at the end of the `setup.py` run.
+In the **Target tags** field, specify a unique name for your tag. We will use `logstash`. We will use this network tag on the instance later, to attach this firewall rule to it.
 
-2. Pick a password. Confirm it.
+Click the **Source filter** menu and select _IP ranges_
 
-3. Log in, with the username used as argument of the `setup.py` command, and the newly picked password.
+In the **Source IP ranges** specify `0.0.0.0/0` as the range of IP addresses allowed.
 
-4. Congratulations! You should see the Zentral web interface now
+*Note: this rule open the 5044 to the world. You can be more restrictive if you like*
 
-### gcloud session examples
+In the **Protocols and ports** menu, select *Specified protocols and ports*, tick the _tcp_ bock, and specify _5044_ as the port number.
 
-As a additional reference, here's a sequence of commands in Terminal with feedback 
+Click on the **Create** button to create the firewall rule.
 
+### Create the instance
 
-```bash
-# list one or more accounts (we show two in the example below)
-gcloud auth list                                                               
-Credentialed Accounts:
- - your_name@gmail.com ACTIVE
- - name@example.org 
-To set the active account, run:
-    $ gcloud config set account `ACCOUNT`
+Open the [Create an instance](https://console.cloud.google.com/compute/instancesAdd) form.
 
-# list all projects
-gcloud projects list                                                           
-PROJECT_ID           NAME          PROJECT_NUMBER
-zentral-demo-170801  zentral-demo  82716293816  
+In the **Name** field, specify a unique name for your instance. We will use `zentral-all-in-one`.
 
-# list all configurations
-gcloud config configurations list                                                                         
-NAME                 IS_ACTIVE  ACCOUNT                 PROJECT  
-zentral-demo  		 True       your_name@gmail.com
+Select a **Region** and a **Zone**.
 
-# example with multiple configurations 
-gcloud config configurations list                                                                         
-NAME                 IS_ACTIVE  ACCOUNT                 PROJECT              
-zentral-demo         True       your_name@gmail.com  zentral-demo-170801
-zentral-old-demo     False      your_name@gmail.com
+The default _General-purpose_ **Machine family**, and _n1-standard-1_ **Machine type** are OK to test Zentral.
 
+![Create instance form first sections](images/google_cloud_create_instance_top_form.png)
 
-# create a new configuration
-gcloud init                                                                    
-Welcome! This command will take you through the configuration of gcloud.
+In the **Boot disk** section, click on the [Change] button, go to the [Custom images] tab. Select the `zentral-all-in-one` image that you created at the beginning of this tutorial.
 
-Settings from your current configuration [zentral-old-demo] are:
-Your active configuration is: [zentral-old-demo]
+![Select zentral-all-in-one custom image](images/google_cloud_select_image.png)
 
-[core]
-account = your_name@gmail.com
-disable_usage_reporting = True
+You can start with one 10GB SSD persistent disk. But that would be only enough to store a limited amount of events. As a rule of thumb, you will need about 7GB + 1GB for every million of events stored, but that can vary a lot depending on your inventory sources, and the kind of events you are collecting.
 
-Pick configuration to use:
- [1] Re-initialize this configuration [zentral-gcloud-demo] with new settings 
- [2] Create a new configuration
-Please enter your numeric choice: 2
-Enter configuration name. Names start with a lower case letter and 
-contain only lower case letters a-z, digits 0-9, and hyphens '-':  zentral-demo
+![SSD persistent disk size](images/google_cloud_ssd_persistent_disk.png)
 
-# link the active configuration with account
-Your current configuration has been set to: [zentral-demo]
+This is what you should see in the *Boot disk* menu:
 
-You can skip diagnostics next time by using the following flag:
-  gcloud init --skip-diagnostics
+![zentral-all-in-one-image-selected](images/google_cloud_boot_disk_selected.png)
 
-Network diagnostic detects and fixes local network connection issues.
-Checking network connection...done.                                                                                     
-Reachability Check passed.
-Network diagnostic (1/1 checks) passed.
+We will use the **Compute engine default service account** and the **default access scopes**. Again, not recemmended for production.
 
-Choose the account you would like use to perform operations for this 
-configuration:
- [1] your_name@gmail.com
- [2] name@example.org
- [3] Log in with a new account
-Please enter your numeric choice:  1
+In the **Firewall** section, tick the _Allow HTTP traffic_ and _Allow HTTPS traffic_ boxes.
 
-You are logged in as: [your_name@gmail.com].
-Your current project has been set to: [zentral-demo-170801].
+If you want to try the filebeat / logstash functionality, you need to add the `logstash` network tag you have created to the instance, in order to attach the firewall rule. You can skip this step if you do not want to try this integration. Expand the _Management, security, disks, networking, sole tenancy_ section, open the _Networking_ tab, and add _logstash_ in the **Network tags** field. 
 
-# create and copy public zentral-all-in-one image to your project
-gcloud compute images create zentral-all-in-one  --source-uri gs://zentralopensource/zentral-all-in-one.tar.gz
+![Create instance form network section](images/google_cloud_network_section.png)
 
-Created [https://www.googleapis.com/compute/v1/projects/zentral-demo-170801/global/images/zentral-all-in-one].
-NAME                PROJECT              FAMILY  DEPRECATED  STATUS
-zentral-all-in-one  zentral-demo-170801                      READY
->>> elapsed time 3m35s                                                                                     
-# check the firewalls list - you MUST add additional ports to the defaults
-gcloud compute firewall-rules list                                                                        
-NAME                    NETWORK  SRC_RANGES    RULES                         SRC_TAGS  TARGET_TAGS
-default-allow-icmp      default  0.0.0.0/0     icmp
-default-allow-internal  default  10.128.0.0/9  tcp:0-65535,udp:0-65535,icmp
-default-allow-rdp       default  0.0.0.0/0     tcp:3389
-default-allow-ssh       default  0.0.0.0/0     tcp:22             
+Click on the **Create** button to launch the instance.
 
-# add ports 80, 443 to the firewall rules
-gcloud compute firewall-rules create default-http-https  --description "Incoming http and https allowed." --allow tcp:80,tcp:443
+### Setup the domain name(s) for your instance
 
-Created [https://www.googleapis.com/compute/v1/projects/zentral-demo-170801/global/firewalls/default-http-https].
-NAME                NETWORK  SRC_RANGES  RULES           SRC_TAGS  TARGET_TAGS
-default-http-https  default  0.0.0.0/0   tcp:80,tcp:443
->>> elapsed time 13s    
+Zentral requires at leat one domain name resolving to the IP address of the launched instance. If you want to ship logs with filebeat, and experiment with the MDM, you will need a second domain name (to separate the endpoints requiring client certificate authentication).
 
-# list instances (to avoid billing for leftover services)
-gcloud compute instances list                                                  
-Listed 0 items.
+1. In the Google Cloud console, [find the public IP address of the instance](https://console.cloud.google.com/compute/instances) that is starting. No need to wait for the instance to be fully up.
+2. Use this IP to setup a first required A record. (_zentral.example.com_ for the rest of this tutorial)
+3. You can setup a second A record pointing to be able to test all the Zentral functionalities. (_zentral-clicertauth.example.com_ for the rest of this tutorial)
+4. Test the resolution of these records! You cannot move on to the next section before they are setup.
 
-# create a running instance of zentral with zentral-all-in-one image
-gcloud compute instances create zentral-demo --image-project=zentral-demo --image=zentral-all-in-one
-For the following instance:
- - [zentral-demo]
-choose a zone:
- [1] asia-east1-a
- [2] asia-east1-b
- [3] asia-east1-c
- [4] asia-northeast1-a
- [5] asia-northeast1-b
- [6] asia-northeast1-c
- [7] europe-west1-b
- [8] europe-west1-c
- [9] europe-west1-d
- [10] us-central1-a
- [11] us-central1-b
- [12] us-central1-c
- [13] us-central1-f
- [14] us-east1-b
- [15] us-east1-c
- [16] us-east1-d
- [17] us-west1-a
- [18] us-west1-b
-Please enter your numeric choice:  8
+### Log onto your instance
 
-Created [https://www.googleapis.com/compute/v1/projects/zentral-demo/zones/europe-west1-c/instances/zentral-demo].
-NAME          ZONE            MACHINE_TYPE   PREEMPTIBLE  INTERNAL_IP  EXTERNAL_IP     STATUS
-zentral-demo  europe-west1-c  n1-standard-2               10.132.0.2   104.199.xx.xxx  RUNNING
+You can open a ssh session via the Google Cloud. Click on the instance in the [list of all instance](https://console.cloud.google.com/compute/instances). At the top of the instance page, open the **Remote access / SSH** menu and select _Open in browser window_. A new tab will open and a ssh session will start.
 
-# connect via ssh to the image
-gcloud compute ssh ubuntu@zentral-demo                                         
-For the following instance:
- - [zentral-demo]
-choose a zone:
- [1] asia-east1-a
- [2] asia-east1-b
- [3] asia-east1-c
- [4] asia-northeast1-a
- [5] asia-northeast1-b
- [6] asia-northeast1-c
- [7] europe-west1-b
- [8] europe-west1-c
- [9] europe-west1-d
- [10] us-central1-a
- [11] us-central1-b
- [12] us-central1-c
- [13] us-central1-f
- [14] us-east1-b
- [15] us-east1-c
- [16] us-east1-d
- [17] us-west1-a
- [18] us-west1-b
-Please enter your numeric choice:  8
-
-Updating project ssh metadata...|Updated [https://www.googleapis.com/compute/v1/projects/zentral-demo-170801].          
-Updating project ssh metadata...done.                                                                                   
-Warning: Permanently added 'compute.235295947160261467' (ECDSA) to the list of known hosts.
-```
+![open ssh in browser window](images/google_cloud_open_ssh_in_browser_window.png)
 
 Once logged in, you can use a [command line tool to setup your instance](ZAIO-setup). Because this last step is the same for a AWS deployment, we have kept it on a separate wiki page.
+
+
+
+

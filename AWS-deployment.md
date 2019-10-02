@@ -5,9 +5,8 @@ We will be using the **Zentral all in one** pre-build AMI (Amazon image).
 
 *Note: We also provide a guide for a Google Cloud based setup - please look [here](Google-Cloud-deployment).*
 
-To follow this tutorial, you will need an admin access to the AWS web console.
+To follow this tutorial, you will need an admin access to the AWS web console ([Getting Started with Amazon EC2 ](http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/EC2_GetStarted.html).)
 
-It's useful to have the AWS documentation at hand, please start to look into the [Getting Started with Amazon EC2 ](http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/EC2_GetStarted.html) and read about [Security Groups](http://docs.aws.amazon.com/AmazonVPC/latest/UserGuide/VPC_SecurityGroups.html).
 
 *Note: This tutorial is only a first step toward a production deployment on AWS.*
 
@@ -56,6 +55,8 @@ If you are new to this, just create a new security group for the Zentral instanc
 3. Add a rule for HTTP
 4. Add a custom TCP rule for port 443 (HTTPS). Do not forget the ip range – Unrestricted IPv4/v6: `0.0.0.0/0, ::/0`
 5. Add a custom TCP rule for port 5044 (HTTPS). Again, do not forget the ip range.
+
+*Here is a link to the documentation about the [Security Groups](http://docs.aws.amazon.com/AmazonVPC/latest/UserGuide/VPC_SecurityGroups.html), if you want to dig deeper.*
 
 Click on the _Next: Review and Launch_ button.
 
