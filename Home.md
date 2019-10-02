@@ -71,7 +71,6 @@ We provide a central TLS server for osquery configurations and we add on the con
 - Munki inventory support from [Sal](https://github.com/salopensource/sal) incl. Groups, Business Units 
 - Tags for smart grouping and automation
 - Probe-feeds import from JSON
-- Probe sharing as secret gists (on Github)
 - Setup/autoupdate TLS/SSL from Let's Encrypt
 - User based login / SAML2 option available
 
