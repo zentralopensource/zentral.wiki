@@ -6,7 +6,7 @@
 * [Docker](Docker-deployment)
 * [Amazon Web Services](AWS-deployment)
 * [Google Cloud Platform](Google-Cloud-deployment)
-* [Command line tool](ZAIO-setup)
+* [CLI setup reference](ZAIO-setup)
 
 ### Contrib apps
 * [Monolith](monolith-reference)
