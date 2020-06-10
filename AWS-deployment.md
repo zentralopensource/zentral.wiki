@@ -32,6 +32,12 @@ You can skip this form to run a default instance in the default VPC.
 
 Click on the _Next: Add Storage_ button.
 
+If you'd like to create a new, distinct VPC:
+
+1. You'll be first prompted to create/assign a subnet (local range, smallest is 28 so may as well start with /26 for entire new VPC) 
+2. Follow the following instructions afterwards so that it gets a public IP and routing from the internet works
+3. See further details in the AWS documentation [here](https://docs.aws.amazon.com/vpc/latest/userguide/VPC_Internet_Gateway.html#working-with-igw)
+
 ### Add storage
 
 You can start with one 8GB general purpose SSD volume. But that would be only enough to store a limited amount of events. As a rule of thumb, you will need about 7GB + 1GB for every million of events stored, but that can vary a lot depending on your inventory sources, and the kind of events you are collecting.
