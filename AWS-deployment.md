@@ -36,7 +36,9 @@ If you'd like to create a new, distinct VPC:
 
 1. You'll be first prompted to create/assign a subnet (local range, smallest is 28 so may as well start with /26 for entire new VPC) 
 2. Follow the following instructions afterwards so that it gets a public IP and routing from the internet works
-3. See further details in the AWS documentation [here](https://docs.aws.amazon.com/vpc/latest/userguide/VPC_Internet_Gateway.html#working-with-igw)
+
+*Here is a link to the documentation about [VPC Internet Gateway](https://docs.aws.amazon.com/vpc/latest/userguide/VPC_Internet_Gateway.html#working-with-igw), if you want to dig deeper.*
+
 
 ### Add storage
 
