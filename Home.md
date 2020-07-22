@@ -34,7 +34,7 @@ You can deploy it on your machine with [Docker](Docker-development), or start a 
 * [Elasticsearch](https://www.elastic.co/products/elasticsearch)
 * Kinesis
 * [Azure log analytics](https://docs.microsoft.com/en-us/azure/azure-monitor/log-query/get-started-portal)
-
+* [Splunk](https://www.splunk.com/en_us/software/features-comparison-chart.html)
 ## Actions
 
 * Inventory group change (for compatible inventory sources)
